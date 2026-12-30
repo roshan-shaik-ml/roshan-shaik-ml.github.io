@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Interpretability roadmap</title>
-<meta name="description" content="A friendly seven-stage roadmap to mechanistic interpretability, with attention, inference and GPU kernels on the way. Follow it as a road or a Kanban board.">
-<meta property="og:title" content="Interpretability roadmap">
-<meta property="og:description" content="Seven stages, from building a transformer to finding out what happens inside one.">
+<title>Build and serve LLMs</title>
+<meta name="description" content="A friendly roadmap for building LLMs, understanding GPUs and serving your own model, with code to write in every stage. Follow it as a road or a Kanban board.">
+<meta property="og:title" content="Build and serve LLMs">
+<meta property="og:description" content="Seven stages, from your first transformer to your own model online.">
 <meta name="theme-color" media="(prefers-color-scheme:light)" content="#fafafa">
 <meta name="theme-color" media="(prefers-color-scheme:dark)" content="#141416">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231d2152' d='M1 1h10v10H1z'/%3E%3Cpath fill='%234a86dc' d='M2 2h8v8H2z'/%3E%3Cpath fill='%23fff' d='M3 4h2v2H3zM7 4h2v2H7zM4 8h4v1H4z'/%3E%3C/svg%3E">
@@ -100,21 +100,13 @@ select{min-height:46px;border-radius:14px;background:var(--card);border:1px soli
 .pick{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:12px;font-weight:600}
 .pick p{font-weight:400;color:var(--dim);font-size:15px}
 
-.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-.guide section{padding:clamp(18px,2.6vw,26px)}
-.guide h2{font-size:26px;margin-bottom:10px}
-.guide p+p,.guide li+li{margin-top:10px}
-.guide ul{padding-left:20px}
-.wide{grid-column:1/-1}
-.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin-top:6px}
-.news h3{font-size:17px;font-weight:600;margin-bottom:4px}
 footer{color:var(--dim);font-size:15px;text-align:center;padding-top:22px}
 footer a{display:inline-block;padding-block:11px}
 #toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1c1c1c;color:#fff;border:1px solid #55555c;border-radius:16px;display:flex;align-items:center;padding-left:18px;width:max-content;max-width:calc(100vw - 28px)}
 #toast[hidden]{display:none}
 #toast button{min-height:46px;padding:0 18px;font-weight:600;text-decoration:underline}
 @media(max-width:760px){
- .cols,.guide,.news{grid-template-columns:minmax(0,1fr)}
+ .cols{grid-template-columns:minmax(0,1fr)}
  .board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px;scrollbar-width:none}
  .col{flex:0 0 84%;scroll-snap-align:start}
  .seg{width:100%}.seg button{flex:1;padding:0 8px}
@@ -127,7 +119,7 @@ footer a{display:inline-block;padding-block:11px}
 <div class="in">
 <header>
  <div class="hero card">
-  <div><h1>Interpretability roadmap</h1><p>Learn to build a transformer, then find out what happens inside it. Attention, inference and GPU kernels are stops on the way.</p></div>
+  <div><h1>Build and serve LLMs</h1><p>Write the code, understand the GPU, train a small model, and put it online. Seven stages, one step at a time.</p></div>
   <div id="bot"></div>
   <div class="next" id="next"></div>
  </div>
@@ -136,36 +128,13 @@ footer a{display:inline-block;padding-block:11px}
 <i class="wave"></i>
 <main>
  <div class="bar">
-  <div class="seg" id="seg" role="group" aria-label="View"><button data-v="road">Road</button><button data-v="board">Board</button><button data-v="guide">Guide</button></div>
+  <div class="seg" id="seg" role="group" aria-label="View"><button data-v="road">Road</button><button data-v="board">Board</button></div>
   <div class="pace" role="group" aria-label="Hours a week"><button class="btn" id="less" aria-label="Fewer hours">−</button><span id="hpw" aria-live="polite"></span><button class="btn" id="plus" aria-label="More hours">+</button></div>
   <p id="sum" aria-live="polite"></p>
  </div>
  <div id="view"></div>
- <div id="guide" class="guide" hidden>
-  <section class="card"><h2 class="serif">What is it?</h2>
-   <p>We train AI models, but nobody writes their rules by hand. The model finds its own rules, and they end up as billions of numbers. Mechanistic interpretability is the work of opening the model and finding out what those numbers do.</p>
-   <p>Think of a biologist with a microscope. The model is the living thing, and you are looking for the parts that do a job.</p></section>
-  <section class="card"><h2 class="serif">Why does it matter for safety?</h2>
-   <p>A model can say one thing and "know" another. If you only read its answers, you can miss that. If you can also read its insides, you have a second way to check.</p>
-   <p>Nobody can fully do this yet. That is the honest state of the field, and also why new people are useful.</p></section>
-  <section class="card wide"><h2 class="serif">What are people working on now?</h2>
-   <div class="news">
-    <div><h3>Checking models before release</h3><p>Anthropic built a tool that turns a model's inner numbers into readable text. In a test game with a hidden bad motive, checkers with the tool found it 12 to 15% of the time. Without it, they found it less than 3% of the time. The authors call this game a toy example. <a href="https://www.anthropic.com/research/natural-language-autoencoders" target="_blank" rel="noopener">May 2026</a></p></div>
-    <div><h3>Useful now, not perfect later</h3><p>Google DeepMind's team stopped trying to fully reverse-engineer models. They now pick a real safety problem and measure if their method helps. <a href="https://www.alignmentforum.org/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability" target="_blank" rel="noopener">December 2025</a></p></div>
-    <div><h3>Tracing one answer</h3><p>Circuit tracing draws a map of the steps between a prompt and an answer. You can try it in your browser on <a href="https://www.neuronpedia.org/" target="_blank" rel="noopener">Neuronpedia</a>. <a href="https://transformer-circuits.pub/2025/attribution-graphs/methods.html" target="_blank" rel="noopener">2025 paper</a></p></div>
-    <div><h3>Finding secrets</h3><p>Researchers train a model to hide a secret word, then try to pull it out from the inside. It is a small, safe way to practise lie detection. <a href="https://arxiv.org/abs/2505.14352" target="_blank" rel="noopener">2025 paper</a></p></div>
-   </div></section>
-  <section class="card"><h2 class="serif">Can it lead to a job?</h2>
-   <p>It can, but it is a small field, so don't bet on one lab. Neel Nanda, who leads DeepMind's team, says good public work is your best credential for jobs, PhDs and mentors.</p>
-   <p>Two programs train newcomers. <a href="https://www.matsprogram.org/apply" target="_blank" rel="noopener">MATS</a> says you don't need earlier AI safety experience. <a href="https://job-boards.greenhouse.io/anthropic/jobs/5183044008" target="_blank" rel="noopener">Anthropic Fellows</a> says it takes people regardless of previous experience. Check their pages for dates.</p>
-   <p>The inference and kernel stages also teach skills that companies hire for on their own.</p></section>
-  <section class="card"><h2 class="serif">Feeling behind?</h2>
-   <p>Social media shows you results and hides the steps. You don't need to follow it all. This is enough:</p>
-   <ul><li>One guide: <a href="https://www.neelnanda.io/mechanistic-interpretability/getting-started" target="_blank" rel="noopener">How to become a mech interp researcher</a>.</li><li>One place for papers: <a href="https://transformer-circuits.pub/" target="_blank" rel="noopener">Transformer Circuits</a>.</li><li>One course with code: <a href="https://learn.arena.education/chapter1_transformer_interp/" target="_blank" rel="noopener">ARENA chapter 1</a>.</li></ul>
-   <p>The guide says to spend a month or less on basics, then start tiny projects. You learn the rest when a project needs it.</p></section>
- </div>
 </main>
-<footer><p>Your ticks and notes stay in this browser. Stage hours are estimates. Fanout lessons need a Pro login.</p><a href="https://github.com/roshan-shaik-ml">roshan-shaik-ml on GitHub</a></footer>
+<footer><p>Your ticks and notes stay in this browser. Stage hours are estimates. Fanout lessons need a Pro login. Some TensorTonic problems may need Premium.</p><a href="https://github.com/roshan-shaik-ml">roshan-shaik-ml on GitHub</a></footer>
 </div>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 
@@ -178,100 +147,136 @@ const INK={k:'var(--px)',b:'#4a86dc',l:'#a5cbf5',w:'#ffffff',r:'#e5384f',v:'#554
 const px=m=>{const r=m.trim().split(/\s+/);return `<svg class="px" viewBox="0 0 ${r[0].length} ${r.length}" aria-hidden="true">${r.map((q,y)=>[...q].map((c,x)=>INK[c]?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${INK[c]}"/>`:'').join('')).join('')}</svg>`};
 const ART=[
 `..kkkkkkkk.. ..kllllllk.. ..kkkkkkkk.. .....kk..... .kkkkkkkkkk. .kbbbbbbbbk. .kbwwbbwwbk. .kkkkkkkkkk. .....kk..... kkkkkkkkkkkk kvvvvrrvvvvk kkkkkkkkkkkk`,
-`...kkkkk.... ..klllllk... .kllwwlllk.. kllwllllllk. klwlllrlllk. klllllrlllk. kllllrrrllk. .klllllllk.. ..klllllkk.. ...kkkkkvvk. ........kvvk ..........kk`,
+`...kkkkkk... ....klwk.... ....klwk.... ....klwk.... ...kllwlk... ...klllwk... ..kvvvvvvk.. ..kvrvvvvk.. .kvvvvrvvvk. .kvrvvvvrvk. .kvvvrvvvvk. ..kkkkkkkk..`,
 `............ ....kkkk.... ..kkllllkk.. .kwwwwwwwwk. kwwwbbbbwwwk kwwbbkkbbwwk kwwbbkwbbwwk kwwwbbbbwwwk .kwwwwwwwwk. ..kkllllkk.. ....kkkk.... ............`,
-`....kkkk.... ..kkllllkk.. .kllwllwllk. .kllllllrlk. klwllllrllwk kllllrrllllk klllkkrllllk klwlkkllllwk .kllllllllk. .kbbbbbbbbk. ..kkbbbbkk.. ....kkkk....`,
 `..k..k..k... ..k..k..k... .kkkkkkkkkk. .kbbbbbbbbk. kkbvvvvvvbkk .kbvrrwwvbk. .kbvrrwwvbk. kkbvwwrrvbkk .kbvvvvvvbk. .kbbbbbbbbk. .kkkkkkkkkk. ..k..k..k...`,
 `....kkkk.... ...k....k... .kkkkkkkkkk. kbbbbbbbbbbk kbllllllllbk kbbbbbbbbbbk kkkkkwwkkkkk kvvvkrrkvvvk kvvvkkkkvvvk kvvvvvvvvvvk kvvvvvvvvvvk kkkkkkkkkkkk`,
-`...kkkkkk... ....klwk.... ....klwk.... ....klwk.... ...kllwlk... ...klllwk... ..kvvvvvvk.. ..kvrvvvvk.. .kvvvvrvvvk. .kvrvvvvrvk. .kvvvrvvvvk. ..kkkkkkkk..`];
+`....kkkk.... ..kkllllkk.. .kllwllwllk. .kllllllrlk. klwllllrllwk kllllrrllllk klllkkrllllk klwlkkllllwk .kllllllllk. .kbbbbbbbbk. ..kkbbbbkk.. ....kkkk....`,
+`kkkkkkkkkkkk kbbbbbbbbbbk kbwwbbbbrbbk kbbbbbbbbbbk kkkkkkkkkkkk kvvvvvvvvvvk kvwwvvvvlvvk kvvvvvvvvvvk kkkkkkkkkkkk .....kk..... .....kk..... .kkkkkkkkkk.`,
+`...kkkkk.... ..klllllk... .kllwwlllk.. kllwllllllk. klwlllrlllk. klllllrlllk. kllllrrrllk. .klllllllk.. ..klllllkk.. ...kkkkkvvk. ........kvvk ..........kk`];
 $('bot').innerHTML=px(`....k..k..k... ....k..k..k... ..kkkkkkkkkk.. .kbbbbbbbbbbk. kkbwwwwwwwwbkk .kbwkkwwkkwbk. .kbwkkwwkkwbk. kkbwwwwwwwwbkk .kbrkwwwwkrbk. .kbwwkkkkwwbk. kkbbbbbbbbbbkk ..kkkkkkkkkk.. ...kk....kk... ..kkk....kkk..`);
 
 // ---------- the path ----------
-const TT='https://trentorch.com/modules/gpu/theory/',CU='https://trentorch.com/ide/cuda-',FO='https://fanout.sh/lesson/inference%2F',FI='https://fanout.sh/course/inference?module=module-',AR='https://learn.arena.education/chapter1_transformer_interp/',AX='https://arxiv.org/abs/';
+const TT='https://trentorch.com/modules/gpu/theory/',CU='https://trentorch.com/ide/cuda-',FO='https://fanout.sh/lesson/inference%2F',FI='https://fanout.sh/course/inference?module=module-';
 const g=(id,t,src,url,w,o)=>({id,t,src,url,w,o});
-const r=(s,t,m,w,o)=>g('t-'+s,t,'TrenTorch · '+m+' min',TT+s,w,o),k=(s,t,w,o)=>g('k-'+s,t,'TrenTorch kernel',CU+s,w,o),f=(s,t,w,o)=>g('f-'+s,t,'Fanout lesson',FO+s,w,o);
-const O=1;
+const r=(s,t,m,w,o)=>g('t-'+s,t,'TrenTorch · '+m+' min',TT+s,w,o),tt=(s,t,w,o)=>g('tt-'+s,t,s.startsWith('projects')?'TensorTonic · guided project':'TensorTonic · coding problem','https://www.tensortonic.com/'+s,w,o),tc=(s,t,w,o)=>g('tc-'+s,t,'TrenTorch · coding problem','https://trentorch.com/ide/'+s,w,o),k=(s,t,w,o)=>g('k-'+s,t,'TrenTorch kernel',CU+s,w,o),f=(s,t,w,o)=>g('f-'+s,t,'Fanout lesson',FO+s,w,o);
+const ri=(s,t,w,o)=>g('ri-'+s,t,'TrenTorch · chapter','https://trentorch.com/modules/inference/theory/'+s,w,o),O=1;
 const S=[
-{n:'Build a transformer',h:24,d:'You can\'t look inside a machine you have never built. So build a small one first.',
+{n:'Build a transformer',h:28,d:'Every LLM is a transformer. Build a small one yourself, so nothing later feels like magic.',
  l:[g('i-intuit','Core AI Intuitions','Fanout · 4 lessons','https://fanout.sh/course/ai','Module 2 of the AI research course. A light start before the maths.'),
   g('i-grad','Finish the gradients lessons','Fanout · AI research, module 1','https://fanout.sh/course/ai','Finish the gradient lessons, then move on. You don\'t need all 17 lessons of the module today.'),
-  g('i-lin','Linear algebra that matters','Fanout · 11 lessons','https://fanout.sh/course/ml-math','Do modules 4 to 7. Know three things well: change of basis, rank, and SVD. They appear in almost every interpretability paper.'),
-  g('i-tf','Transformers','Fanout · 5 lessons','https://fanout.sh/course/ai','Module 6: tokens, attention, positions, and a small GPT from scratch.')],
- r:[g('i-a00','Tensor warm-up','ARENA 0.0','https://learn.arena.education/','Practise einops and einsum in the Prerequisites section. All the later code uses them.'),
-  g('i-a11','Build GPT-2 from scratch','ARENA 1.1',AR+'01_transformers/','You write each part, then load the real GPT-2 weights into your own code. This is the big task of the stage.')],
+  g('i-tf','Transformers','Fanout · 5 lessons','https://fanout.sh/course/ai','Module 6: tokens, attention, positions, and a small GPT from scratch.'),
+  g('i-lin','Linear algebra for models','Fanout · 11 lessons','https://fanout.sh/course/ml-math','Modules 4 to 7. Come back to these when a matrix step confuses you.',O)],
+ c:[tt('problems/calculus-backprop-graph','Backpropagation through a graph','Run a small graph forward, then backward. This is what PyTorch does for you.'),
+  tt('problems/pytorch-attention-from-scratch','Attention from scratch','A few lines of code, and the most important ones on this page.'),
+  tt('problems/pytorch-masked-causal-attention','Masked causal attention','Stop each token from looking at the future.'),
+  tc('txf-block-assemble-full-block','Put a full block together','Join attention, the feed-forward part, normalization and the skip connections.')],
+ r:[g('i-a00','Tensor warm-up','ARENA 0.0','https://learn.arena.education/','Practise einops and einsum in the Prerequisites section. They make tensor code short and clear.'),
+  g('i-a11','Build GPT-2 from scratch','ARENA 1.1','https://learn.arena.education/chapter1_transformer_interp/01_transformers/','You write each part, then load the real GPT-2 weights into your own code. This is the big task of the stage.')],
  g:['Write attention from memory','Open an empty file and write causal self-attention in PyTorch. You pass if its output matches the ARENA version on the same input.']},
-{n:'Look inside for the first time',h:24,d:'Now watch a small model work, and find a part that does a clear job.',
- l:[g('i-neel','How to become a mech interp researcher','Neel Nanda · guide','https://www.neelnanda.io/mechanistic-interpretability/getting-started','Read the summary at the top today. Come back for the other parts when you reach them.'),
-  g('i-frame','A Mathematical Framework for Transformer Circuits','Anthropic · paper','https://transformer-circuits.pub/2021/framework/index.html','Slow reading, and worth it. Focus on the residual stream and on how attention heads work together.'),
-  g('i-induc','In-context Learning and Induction Heads','Anthropic · paper','https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html','An induction head sees "A B ... A" and predicts "B". It is the most famous small part found in a model.'),
-  g('i-primer','A Primer on the Inner Workings of Transformers','arXiv · reference',AX+'2405.00208','Don\'t read it in full. Use it to look up a technique when you forget one.',O)],
- r:[g('i-a12','Intro to mech interp','ARENA 1.2',AR+'02_intro_mech_interp/','Do the first three sections. You learn TransformerLens, look at attention patterns, and change activations with hooks.'),
-  g('i-npedia','Explore Neuronpedia','In your browser','https://www.neuronpedia.org/','Pick a feature and read the texts that switch it on. Guess what it means, then look for a text that proves you wrong.')],
- g:['Find an induction head yourself','Take a small model you have not studied. Find an induction head and turn it off. You pass if the model gets clearly worse at repeating patterns.']},
-{n:'Attention and its family',h:16,side:1,d:'Real models use many kinds of attention. If you study a model, you must know which kind it has.',
+{n:'Train an LLM',h:40,d:'Now make it learn. This is how real LLMs are made, only smaller.',
+ l:[g('i-llm','LLM From Scratch','Fanout · 5 lessons','https://fanout.sh/course/ai','Module 8: train a language model, then see how Llama 4, DeepSeek V3 and Qwen 3 are built.'),
+  g('i-ft','How to Fine-Tune Models','Fanout · 5 lessons','https://fanout.sh/course/ai','Module 10: turn a model that only continues text into one that follows instructions.'),
+  g('i-336','Language Modeling from Scratch','Stanford CS336','https://cs336.stanford.edu/','A full university course, and a hard one. Use it when you want more depth on one topic.',O),
+  g('i-chin','How big should the model be?','Chinchilla paper · arXiv','https://arxiv.org/abs/2203.15556','How to split your budget between model size and data. Read the introduction.',O)],
+ c:[tt('problems/cs336-l01-train-byte-pair-encoding','Train a tokenizer','Turn raw text into tokens. Every LLM starts here.'),
+  tc('txf-lm-next-token-cross-entropy','Next-token loss','The one number that training tries to make smaller.'),
+  tc('txf-lm-training-loop','The training loop','Predict, measure, correct, repeat.'),
+  tc('lm-training-memory-accounting','Will it fit in memory?','Work out how much GPU memory a training run needs before you pay for it.'),
+  tc('lm-sft-loss-mask','Learn only from the answers','In chat training, the model must not learn from the user\'s words.'),
+  tc('lm-dpo-loss','Learn from preferences','Teach the model which of two answers people like more.',O)],
+ r:[tt('projects/tiny-gpt-from-scratch','Train a tiny GPT','Train it on Shakespeare and let it write. Watch the loss fall.'),
+  g('i-nano','Train a small model with nanochat','Andrej Karpathy · GitHub','https://github.com/karpathy/nanochat','Small, readable code for every step: tokenizer, training, fine-tuning and chat. Read it first. Then train the smallest size on a rented GPU, and shut the GPU down after.'),
+  tt('projects/llm-finetuning','Fine-tune an open model','Start from a good open model and teach it one job. You serve this model in stage 7.')],
+ g:['Tell the story of an LLM','Without notes, explain each step from raw text to a chat model, and what each step changes. You pass if you can also show the loss curve of a model that you trained.']},
+{n:'Attention and its family',h:20,d:'Most new LLMs change the attention part. Know the main kinds and why they exist.',
  l:[f('02-02','Q, K, V and causal attention','The basic form again, now from the side of a running model.'),
-  g('i-mqa','Multi-query attention','arXiv · paper',AX+'1911.02150','All heads share one set of keys and values. It saves a lot of memory.'),
-  g('i-gqa','Grouped-query attention','arXiv · paper',AX+'2305.13245','The middle way: small groups of heads share keys and values. Many open models use it.'),
-  g('i-mla','Multi-head latent attention','DeepSeek-V2 · paper',AX+'2405.04434','Stores a small compressed version of keys and values. Read only the attention section.'),
-  g('i-slide','Sliding window attention','Mistral 7B · paper',AX+'2310.06825','Each token only looks back a fixed distance. Read only the attention section.',O)],
- r:[g('i-3att','Write three kinds of attention','Your own code','','Start with your multi-head attention. Change the number of key and value heads to get grouped-query, then multi-query. One setting should switch between all three.'),
-  g('i-ds','DeepSeek V3 from scratch','Fanout · AI research, module 8','https://fanout.sh/course/ai','See how a modern model puts its parts together.',O)],
+  g('i-gqa','Grouped-query attention','arXiv · paper','https://arxiv.org/abs/2305.13245','Small groups of heads share keys and values. Many open models use it.'),
+  g('i-mla','Multi-head latent attention','DeepSeek-V2 · paper','https://arxiv.org/abs/2405.04434','Stores a small compressed version of keys and values. Read only the attention section.'),
+  g('i-mqa','Multi-query attention','arXiv · paper','https://arxiv.org/abs/1911.02150','All heads share one set of keys and values. The idea that started it.',O),
+  g('i-slide','Sliding window attention','Mistral 7B · paper','https://arxiv.org/abs/2310.06825','Each token only looks back a fixed distance. Read only the attention section.',O)],
+ c:[tt('problems/inference-multi-head-attention','Multi-head attention','Split into heads, run each one, and join them again.'),
+  tt('problems/inference-grouped-query-attention','Grouped-query attention','Let several query heads share one key-value head.'),
+  tt('problems/inference-kv-cache-memory','Cache memory for four kinds of attention','Work out the bytes for each kind. It prepares you for the test of this stage.'),
+  tc('txf-modern-sliding-window-attention','Sliding window attention','Limit how far back each token can look.',O)],
+ r:[g('i-3att','One class, three kinds of attention','Your own code','','Change the number of key-value heads in your attention code. One setting should switch between multi-head, grouped-query and multi-query.')],
  g:['Work out the memory on paper','A model has 32 layers and 8 key-value heads of size 128, in 16-bit. How big is the key-value cache for 4,096 tokens? You pass if you get 512 MiB and can explain each number.']},
-{n:'How inference works',h:16,side:1,d:'Your experiments run the model thousands of times. Learn what happens in each run.',
- l:[g('i-tok','Understand One Token','Fanout · 6 lessons',FI+'02','Follow one token from input to output. This is also the best map for interpretability work.'),
-  g('i-kv','Prefill, decode and KV cache','Fanout · 7 lessons',FI+'03','The first pass reads the whole prompt. After that, the model handles one new token at a time.'),
-  g('i-quant','Quantization','Fanout · module 13','https://fanout.sh/course/inference','Smaller numbers, faster model. You use this idea in a project later.',O),
-  g('i-spec','Speculative decoding','Fanout · module 18','https://fanout.sh/course/inference','A small model guesses and the big model checks.',O)],
- r:[f('03-04','Build a KV cache','Write it yourself, then check that the output stays the same.'),
-  g('i-hook','Use a hook with a KV cache','Your own code','','Save activations while the model writes text, once with the cache and once without. Compare the shapes. This surprises many people.')],
- g:['Explain what your hook sees','With a KV cache on, how many token positions does a hook see in each decode step? You pass if you say one, and explain where the older tokens went.']},
-{n:'Kernels and FlashAttention',h:32,side:1,d:'See how attention really runs on a GPU. You need a taste of this, not the whole GPU world.',
+{n:'How a GPU works',h:24,d:'LLMs live on GPUs. Learn what the chip is good at, and what makes it wait.',
  l:[r('why-gpus-exist','Why GPUs exist',40,'A GPU is slow at one thing and very fast at thousands of things.'),
+  r('inside-the-chip','Inside the chip',40,'Cores, schedulers and memory. Draw the chip from memory after you read it.'),
   r('the-memory-hierarchy-at-a-glance','The memory hierarchy',40,'Most speed problems are memory problems. This is the key chapter.'),
+  r('the-performance-calculator','The performance calculator',40,'Predict how long a kernel takes before you run it.'),
   r('threads-blocks-grids-and-indexing','Threads, blocks and indexing',45,'How each thread finds its own piece of work.'),
+  r('warps-and-lockstep','Warps and lockstep',40,'32 threads move together. This explains many strange slowdowns.'),
+  r('global-memory-coalescing','Reading memory in order',60,'Neighbouring threads should read neighbouring addresses.'),
+  g('b-4-6','Book: chapters 4 to 6','Programming Massively Parallel Processors','https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1','Hardware, memory and performance, in more depth.',O)],
+ r:[k('vector-addition','Vector Addition','Your first kernel. Focus on the index and the bounds check.'),
+  k('matrix-addition','Matrix Addition','The same idea in two dimensions.'),
+  k('relu','ReLU','Write it with a branch, then without one.'),
+  k('matrix-transpose','Matrix Transpose','Either the read or the write jumps around in memory. See how much that costs.'),
+  k('bug-hunt-shared-memory-race','Bug hunt: a race','Threads that don\'t wait for each other. Learn what it looks like.',O)],
+ g:['Predict before you run','On paper, estimate how long an A100 needs to add two arrays of 2²⁷ floats. You pass if you count all three arrays that move, and divide the bytes by the memory bandwidth.']},
+{n:'Kernels and FlashAttention',h:36,d:'Write the kernels that LLMs spend their time in, and make them fast.',
+ l:[r('roofline-memory-bound-or-compute-bound','Memory-bound or compute-bound?',55,'Find out which limit you hit, so you fix the right thing.'),
   r('shared-memory-and-tiling','Shared memory and tiling',55,'Load a small tile once and use it many times. FlashAttention is built on this idea.'),
-  g('b-4-6','Book: chapters 4 to 6','Programming Massively Parallel Processors','https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1','Hardware, memory and performance. Read them only if you want more depth.',O),
+  r('kernel-fusion-and-attention','Kernel fusion and attention',70,'Join small kernels, so data stays close to the cores.'),
   f('14-02','Tiled attention and online softmax','The trick that makes FlashAttention possible.'),
   f('14-03','FlashAttention','The same answer as normal attention, with far less memory traffic.'),
-  g('a-flash','FlashAttention paper','arXiv · paper',AX+'2205.14135','Read the introduction and the algorithm.')],
- r:[k('vector-addition','Vector Addition','Your first kernel. Focus on the index and the bounds check.'),
-  k('softmax','Softmax','Subtract the largest value in the row first, or big numbers overflow.'),
+  g('a-flash','FlashAttention paper','arXiv · paper','https://arxiv.org/abs/2205.14135','Read the introduction and the algorithm. You will know most of it by now.')],
+ c:[tt('projects/flash-attention-from-scratch','Write FlashAttention step by step','Build it in small functions and prove that it matches normal attention.'),
+  tt('problems/triton-flash-attention-fwd','FlashAttention kernel in Triton','The real thing as a GPU kernel. Hard, so keep it for later.',O)],
+ r:[k('softmax','Softmax','Subtract the largest value in the row first, or big numbers overflow.'),
   k('matrix-multiplication','Matrix Multiplication','Write the simple version. You need something to beat.'),
   k('tiled-matrix-multiplication','Tiled Matrix Multiplication','The same answer with far fewer memory loads.'),
   k('mini-attention','Mini Attention','Everything in this stage, joined into one kernel.'),
   f('14-06','Lab: compare attention backends','Measure how much FlashAttention helps.'),
-  g('i-gpu','The full GPU track','TrenTorch','https://trentorch.com/modules/gpu/theory/what-is-gpu-programming','If you love kernels, there is much more here. It is a different destination, so choose it on purpose.',O)],
- g:['Why does FlashAttention hide the pattern?','Interpretability tools often show the attention pattern. FlashAttention never stores the whole pattern. You pass if you can explain why, and work out that one head needs 64 MiB for 4,096 tokens in 32-bit.']},
-{n:'The interpretability toolkit',h:40,d:'Learn the few methods that most of the field uses.',
- l:[g('i-ioi','Interpretability in the Wild','arXiv · paper',AX+'2211.00593','Researchers find the parts of GPT-2 that decide who "gave a drink to" whom. A model example of careful work.'),
-  g('i-toy','Toy Models of Superposition','Anthropic · paper','https://transformer-circuits.pub/2022/toy_model/index.html','Why one neuron often means many things at once.'),
-  g('i-mono','Scaling Monosemanticity','Anthropic · paper','https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html','Finding millions of readable features in a large model.',O),
-  g('i-trace','Circuit Tracing','Anthropic · paper','https://transformer-circuits.pub/2025/attribution-graphs/methods.html','How to draw the steps behind one answer. Read the overview first.',O)],
- r:[g('i-a141','Activation patching','ARENA 1.4.1',AR+'21_ioi/','Copy an activation from one run into another and see what changes. This is the core tool, so take your time.'),
-  g('i-a131','Linear probes','ARENA 1.3.1',AR+'11_probing/','Train a tiny classifier on activations. It is cheap, and it can help to detect lies.'),
-  g('i-a133','Sparse autoencoders','ARENA 1.3.3',AR+'13_saes/','They split activations into readable features. Learn to use one. You don\'t need to train one.'),
-  g('i-a132','Steering a model','ARENA 1.3.2',AR+'12_function_vectors/','Add a direction to the activations and change how the model behaves.'),
-  g('i-a134','Activation oracles','ARENA 1.3.4',AR+'14_activation_oracles/','A newer method: a model that answers questions about activations.',O)],
- g:['Teach the tools to a friend','Explain patching, probes, sparse autoencoders and steering in plain words. You pass if you can also say how each one can fool you.']},
-{n:'Do your own research',h:48,d:'Small projects first, then one that you share. This is where you become a researcher.',
- l:[g('i-prag','A Pragmatic Vision for Interpretability','DeepMind team · post','https://www.alignmentforum.org/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability','What a leading team thinks is worth doing, and what let them down.'),
-  g('i-open','Open Problems in Mechanistic Interpretability','arXiv · survey',AX+'2501.16496','A long list of unsolved questions. Skim it for one that you like.'),
-  g('i-proc','How I think about my research process','Neel Nanda · post','https://www.alignmentforum.org/posts/hjMy4ZxS5ogA9cTYK/how-i-think-about-my-research-process-explore-understand','Explore, understand, then explain. Read it before your first project.')],
- r:[g('i-p1','Mini project: check a circuit map','1 to 5 days','https://www.neuronpedia.org/','Make a circuit graph for one prompt. Guess how the model gets its answer, then change the prompt to test your guess.'),
-  g('i-p2','Mini project: find the secret word','1 to 5 days',AX+'2505.14352','This paper trains models that hide a word. Try each of your tools and see which one finds it.'),
-  g('i-p3','Mini project: what does quantization change?','1 to 5 days','','Train a probe on a normal model and test it on the 4-bit version. Does it still work? This one uses both your inference and your interpretability skills.'),
-  g('i-big','One full project','2-week sprint','','Continue the mini project that surprised you most. Stop after two weeks if it goes nowhere. That is normal.'),
-  g('i-write','Write it up and share it','Public post and code','','Say what you found, what you tried, and what could be wrong. Honest limits make people trust your work.'),
-  g('i-apply','Talk to people in the field','MATS and others','https://www.matsprogram.org/apply','Send your write-up to one researcher who has time to reply. Then look at the training programs.')],
- g:['Try to break your own result','List three boring reasons your result could be wrong, and test each one. You pass if it survives, and someone else can run your code.']}
+  g('i-gpu','The full GPU track','TrenTorch','https://trentorch.com/modules/gpu/theory/what-is-gpu-programming','If you love kernels, there is much more here.',O)],
+ g:['Explain FlashAttention on one page','Say why it gives the same answer with less memory traffic. You pass if you can show that one head needs 64 MiB for its full pattern (4,096 tokens, 32-bit), and explain how FlashAttention avoids storing it.']},
+{n:'How inference works',h:28,d:'Training happens once. Inference happens every time someone asks something.',
+ l:[g('i-tok','Understand One Token','Fanout · 6 lessons',FI+'02','Follow one token from input to output.'),
+  g('i-kv','Prefill, decode and KV cache','Fanout · 7 lessons',FI+'03','First the model reads the whole prompt. Then it writes one token at a time.'),
+  ri('batching-and-serving-metrics','Batching and serving metrics','What "fast" means when many people ask at once.'),
+  ri('quantization-foundations','Quantization','Smaller numbers, smaller model, faster answers.'),
+  f('04-01','TTFT, TPOT and throughput','The names of the numbers that people use for serving speed.')],
+ c:[tt('problems/inference-autoregressive-kv-cache','Decode with a KV cache','Write the loop that never repeats old work.'),
+  tc('inf-core-top-k-sampling','Choose the next token','Top-k sampling: pick from the best few, not always the first.'),
+  tc('inf-quant-int8-symmetric','Quantize to 8-bit','Shrink the weights and measure the error.'),
+  tc('inf-adv-speculative-decoding','Speculative decoding','A small model guesses and the big model checks.',O)],
+ r:[g('i-loop','Run an open model with your own loop','Your own code','','Load a small open model. Write the generate loop yourself, with a KV cache. Check that it gives the same text as the library.'),
+  tt('projects/quantization-from-scratch','Quantization from scratch','Make a model smaller, then check what you lost.')],
+ g:['Find the slow part','A user waits two seconds for the first word, and then the text comes fast. Which part is slow? You pass if you say prefill or the waiting line, and explain how you would prove which one.']},
+{n:'Serve your LLM',h:48,d:'Put your model online, let people use it, and make it faster.',
+ l:[g('i-eng','Move to a real inference engine','Fanout · 6 lessons',FI+'06','From your own loop to an engine that many users can share.'),
+  g('i-cb','Continuous batching','Fanout · 7 lessons',FI+'07','New requests join while others are still running. This is the biggest win in serving.'),
+  g('i-paged','PagedAttention paper','vLLM · arXiv','https://arxiv.org/abs/2309.06180','How vLLM stores the KV cache in small pages, so less memory is wasted.'),
+  g('i-prod','Production serving','Fanout · module 24',FI+'22','Read this when you have real users.',O)],
+ c:[tc('inf-kv-paged-attention','Paged KV cache','Hand out small blocks of memory, and take them back.'),
+  tc('inf-batch-continuous-batching','Continuous batching','Write the scheduler that decides who runs next.'),
+  tc('inf-cost-per-token-analysis','What does one token cost?','Turn GPU price and speed into money.')],
+ r:[tt('projects/llm-inference/qwen3-inference-server','Build an inference server','A guided project with a real open model.'),
+  g('i-vllm','Serve your own model with vLLM','Your project','https://docs.vllm.ai/en/latest/','Rent a GPU and serve the model that you fine-tuned in stage 2. Shut the GPU down when you finish.'),
+  g('i-load','Test it with many users','Your project','','Send 1, 10, then 50 requests at once. Write down the time to the first token and the tokens per second.'),
+  g('i-fast','Make one thing faster','Your project','','Change one setting, measure again, and keep both numbers. Quantization is a good first try.'),
+  g('i-pub','Share it','Post and code','','Publish the code, your numbers and what went wrong. This is the project that you show people.'),
+  g('i-multi','Use more than one GPU','Fanout · module 20',FI+'18','For models that don\'t fit on one GPU.',O)],
+ g:['A stranger can use it','Someone else sends a request to your model and gets an answer. You pass if they can also repeat your speed test from your README.']},
+{n:'Extra: look inside the model',h:0,d:'Interpretability asks why a model gives an answer. It matters for AI safety. Everything here is optional, so come when you are curious.',
+ l:[g('i-neel','How to become a mech interp researcher','Neel Nanda · guide','https://www.neelnanda.io/mechanistic-interpretability/getting-started','Read the summary at the top first.',O),
+  g('i-induc','In-context Learning and Induction Heads','Anthropic · paper','https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html','A small part inside models that repeats patterns. A famous first example.',O)],
+ c:[tc('lm-logit-lens','Logit lens','See what the model would say at each layer.',O),
+  tc('lm-activation-patching','Activation patching','Copy a value from one run into another and see what changes.',O),
+  tc('lm-linear-probe','Linear probe','Check if the model "knows" something inside.',O)],
+ r:[g('i-a12','Intro to mech interp','ARENA 1.2','https://learn.arena.education/chapter1_transformer_interp/02_intro_mech_interp/','Do the first three sections.',O),
+  tt('projects/sparse-autoencoder-feature-lab','Sparse autoencoder feature lab','Find what switches a feature on, then turn it off and watch the model.',O)],
+ g:['Find one part and turn it off','Find an induction head in a small model and switch it off. You pass if the model gets clearly worse at repeating patterns.']}
 ];
 const by={};
-S.forEach((z,i)=>{z.gate=g('step-'+(i+1),z.g[0],'Ready to move on?','',z.g[1]);z.all=[...z.l,...z.r,z.gate];z.all.forEach(x=>{by[x.id]=x;x.stage=i})});
+S.forEach((z,i)=>{z.gate=g('step-'+(i+1),z.g[0],'Ready to move on?','',z.g[1],z.h?0:O);z.all=[...z.l,...(z.c||[]),...z.r,z.gate];z.all.forEach(x=>{by[x.id]=x;x.stage=i})});
 
 // ---------- saved state ----------
 const LS='gpu-roadmap-v1';
 let st={},hpw=8,view='road',open=0,task=null,pickS=null;
-try{const o=JSON.parse(localStorage.getItem(LS)||'{}');st=o.st||{};hpw=o.hpw||8;view=['road','board','guide'].includes(o.view)?o.view:'road'}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(LS)||'{}');st=o.st||{};hpw=o.hpw||8;view=o.view==='board'?'board':'road'}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify({st,hpw,view}))}catch(e){}};
 const s=id=>st[id]?.s||'';
 
@@ -297,25 +302,24 @@ function paint(){
   if(pickS===null)pickS=at;
   $('next').innerHTML=nextId?`<div><small>${doing?'Pick up where you stopped':done?'Next up':'Start here'} · stage ${at+1}</small><b>${esc(by[nextId].t)}</b></div><button class="btn" id="go">${doing?'Continue':'Show me'} →</button>`:'<div><small>You reached the end</small><b>Every task is done. Go and show someone.</b></div>';
   if(nextId)$('go').onclick=()=>{view='road';open=at;task=nextId;save();paint();document.querySelector(`[data-id="${nextId}"]`).scrollIntoView({block:'center'})};
-  $('strip').innerHTML=S.map((z,i)=>`<button data-s="${i}"${i===at?' class="now"':''}><span class="tile">${px(ART[i])}<em>${info[i][0]===info[i][1]?'Done':i===at?'Now':info[i][0]?info[i][0]+' of '+info[i][1]:i+1}</em></span>${z.n}</button>`).join('');
+  $('strip').innerHTML=S.map((z,i)=>`<button data-s="${i}"${i===at?' class="now"':''}><span class="tile">${px(ART[i])}<em>${!z.h?'Extra':info[i][0]===info[i][1]?'Done':i===at?'Now':info[i][0]?info[i][0]+' of '+info[i][1]:i+1}</em></span>${z.n}</button>`).join('');
   const w=Math.ceil(left/hpw),t=new Date();t.setDate(t.getDate()+Math.ceil(left/hpw*7));
   $('sum').textContent=`${done} of ${total} tasks done.`+(nextId?` At this pace, about ${w} ${w===1?'week':'weeks'} to go, around ${t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`:'');
   $('hpw').textContent=hpw+(hpw===1?' hour':' hours')+' a week';
   for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.v===view);
-  $('guide').hidden=view!=='guide';
   const sc=document.querySelector('.board')?.scrollLeft||0;
-  $('view').innerHTML=view==='road'?S.map((z,i)=>`<section class="stage card" id="stage-${i+1}"><h2><button class="top" data-top="${i}" aria-expanded="${open===i}">${px(ART[i])}<span><small>Stage ${i+1} · about ${z.h} hours · ${info[i][0]} of ${info[i][1]} done${z.side?' · <b class="side">side road</b>':''}</small>${z.n}</span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button></h2>${open===i?`<div class="body"><p>${z.d}${z.side?' In a hurry? You can come back to this stage after stage 7.':''}</p><div class="cols"><div><h3>Read</h3>${z.l.map(row).join('')}</div><div><h3>Build</h3>${z.r.map(row).join('')}</div></div>${row(z.gate)}</div>`:''}</section>`).join('')
-  :view==='board'?(()=>{
+  $('view').innerHTML=view==='road'?S.map((z,i)=>`<section class="stage card" id="stage-${i+1}"><h2><button class="top" data-top="${i}" aria-expanded="${open===i}">${px(ART[i])}<span><small>${z.h?`Stage ${i+1} · about ${z.h} hours · ${info[i][0]} of ${info[i][1]} done`:'<b class="side">Optional</b>'}</small>${z.n}</span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button></h2>${open===i?`<div class="body"><p>${z.d}</p><div class="cols"><div><h3>Read</h3>${z.l.map(row).join('')}</div><div>${z.c?`<h3>Code practice</h3>${z.c.map(row).join('')}`:''}<h3>Build</h3>${z.r.map(row).join('')}</div></div>${row(z.gate)}</div>`:''}</section>`).join('')
+  :(()=>{
     const pool=pickS==='all'?Object.values(by):S[pickS].all,sk=pool.filter(x=>s(x.id)==='skip');
-    return `<div class="pick"><label for="ps">Show</label><select id="ps">${S.map((z,i)=>`<option value="${i}"${pickS===i?' selected':''}>${i+1}. ${z.n}</option>`).join('')}<option value="all"${pickS==='all'?' selected':''}>All stages</option></select>${sk.length?`<p>${sk.length} skipped <button data-unskip style="text-decoration:underline;min-height:44px">Bring back</button></p>`:''}</div><div class="board">${[['','To do','Nothing left here.'],['doing','Doing','Start one task. One at a time is plenty.'],['done','Done','Finished tasks land here.']].map(([v,t,e])=>{const c=pool.filter(x=>s(x.id)===v);return`<section class="col card" data-col="${v}"><h2>${t}<span>${c.length}</span></h2>${c.map(kcard).join('')||`<p class="empty">${e}</p>`}</section>`}).join('')}</div>`})():'';
+    return `<div class="pick"><label for="ps">Show</label><select id="ps">${S.map((z,i)=>`<option value="${i}"${pickS===i?' selected':''}>${i+1}. ${z.n}</option>`).join('')}<option value="all"${pickS==='all'?' selected':''}>All stages</option></select>${sk.length?`<p>${sk.length} skipped <button data-unskip style="text-decoration:underline;min-height:44px">Bring back</button></p>`:''}</div><div class="board">${[['','To do','Nothing left here.'],['doing','Doing','Start one task. One at a time is plenty.'],['done','Done','Finished tasks land here.']].map(([v,t,e])=>{const c=pool.filter(x=>s(x.id)===v);return`<section class="col card" data-col="${v}"><h2>${t}<span>${c.length}</span></h2>${c.map(kcard).join('')||`<p class="empty">${e}</p>`}</section>`}).join('')}</div>`})();
   const bd=document.querySelector('.board');if(bd)bd.scrollLeft=sc;
   if(fk)document.querySelector(`[data-id="${fk[0]}"] [data-k="${fk[1]}"]`)?.focus({preventScroll:true});
 }
-let tt,undo;
+let tmr,undo;
 function mark(id,v,quiet){
   const old=s(id);if(old===v)return;
   st[id]={s:v,n:st[id]?.n||''};save();paint();
-  if(!quiet&&(v==='done'||v==='skip')){$('toast').firstChild.textContent=v==='done'?'Nice, one more done':'Skipped';undo=()=>mark(id,old,1);$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4000)}
+  if(!quiet&&(v==='done'||v==='skip')){$('toast').firstChild.textContent=v==='done'?'Nice, one more done':'Skipped';undo=()=>mark(id,old,1);$('toast').hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>$('toast').hidden=true,4000)}
 }
 // ---------- events ----------
 $('view').onclick=e=>{
@@ -334,7 +338,7 @@ $('view').ondragstart=e=>{const c=e.target.closest?.('.col [data-id]');if(c){dra
 $('view').ondragover=e=>{const c=e.target.closest('.col');document.querySelectorAll('.over').forEach(x=>x!==c&&x.classList.remove('over'));if(c&&drag){e.preventDefault();c.classList.add('over')}};
 $('view').ondrop=e=>{const c=e.target.closest('.col');if(c&&drag){e.preventDefault();c.classList.remove('over');mark(drag,c.dataset.col)}drag=null};
 $('view').ondragend=()=>{drag=null;document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))};
-$('strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;pickS=i;open=i;task=null;if(view==='guide')view='road';save();paint();(view==='road'?$('stage-'+(i+1)):$('view')).scrollIntoView({block:'start'})};
+$('strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;pickS=i;open=i;task=null;save();paint();(view==='road'?$('stage-'+(i+1)):$('view')).scrollIntoView({block:'start'})};
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;task=null;save();paint()}};
 const hrs=d=>{hpw=Math.min(40,Math.max(1,hpw+d));save();paint()};
 $('less').onclick=()=>hrs(-1);$('plus').onclick=()=>hrs(1);
