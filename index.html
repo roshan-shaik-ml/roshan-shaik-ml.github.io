@@ -3,348 +3,343 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GPU kernel roadmap</title>
-<meta name="description" content="A friendly nine-stage roadmap for learning GPU programming, from your first CUDA thread to one published kernel. Tap a task to read what it is and open the lesson.">
-<meta property="og:title" content="GPU kernel roadmap">
-<meta property="og:description" content="Nine small stages, from your first CUDA thread to one published kernel.">
-<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffd447">
-<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#33275c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='10' fill='%23ff6b5e'/%3E%3Ccircle cx='14' cy='18' r='3'/%3E%3Ccircle cx='26' cy='18' r='3'/%3E%3Cpath d='M14 26q6 5 12 0' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
+<title>Interpretability roadmap</title>
+<meta name="description" content="A friendly seven-stage roadmap to mechanistic interpretability, with attention, inference and GPU kernels on the way. Follow it as a road or a Kanban board.">
+<meta property="og:title" content="Interpretability roadmap">
+<meta property="og:description" content="Seven stages, from building a transformer to finding out what happens inside one.">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#fafafa">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#141416">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231d2152' d='M1 1h10v10H1z'/%3E%3Cpath fill='%234a86dc' d='M2 2h8v8H2z'/%3E%3Cpath fill='%23fff' d='M3 4h2v2H3zM7 4h2v2H7zM4 8h4v1H4z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1430);--ink:light-dark(#2a1f4a,#f5f0ff);--dim:light-dark(#655b80,#b9aed6);--top:light-dark(#ffd447,#33275c);--soft:light-dark(#f5f2fb,#261d44);--line:light-dark(#e2dcef,#43366e);--ok:light-dark(#0b7d6e,#5fdcc6);--link:light-dark(#4a35b0,#c3b3ff);--road:light-dark(#2a1f4a,#0f0a20);--pop:#ff6b5e;--dark:#2a1f4a}
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#141416);--card:light-dark(#fff,#1e1e22);--fill:light-dark(#f4f4f5,#29292f);--ink:light-dark(#1c1c1c,#f2f2f4);--dim:light-dark(#63636a,#a9a9b3);--line:light-dark(#e6e6e9,#36363e);--blue:light-dark(#006bb8,#7cc0fb);--pale:light-dark(#deeefe,#16344f);--ok:light-dark(#1f7a45,#6fd39a);--lip:light-dark(#dcdce0,#0c0c0e);--px:light-dark(#1d2152,#6470c4)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(30px,8vw,42px);font-weight:800;line-height:1.05;text-wrap:balance}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-a{color:var(--link)}
-:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
-.in{max-width:680px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
-header{background:var(--top);padding-block:22px 18px;border-radius:0 0 28px 28px}
-header p{margin-top:6px}
-#trail{display:block;width:100%;height:auto;margin-top:4px;overflow:visible}
-#trail text{font-weight:800;font-size:12px;text-anchor:middle;fill:var(--dark)}
-#bot{animation:bob 1.8s ease-in-out infinite}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,ui-rounded,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+h1,.serif{font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-weight:500;letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(33px,6vw,46px);text-wrap:balance}
+button,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.in{max-width:1080px;margin:auto;padding:14px max(14px,env(safe-area-inset-left,0px)) 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px}
+svg.px{display:block;shape-rendering:crispEdges}
+
+.hero{padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center}
+.hero p{color:var(--dim);margin-top:8px;max-width:52ch}
+#bot svg{width:clamp(76px,15vw,132px)}
+#bot{animation:bob 2.4s steps(2) infinite}
 @keyframes bob{50%{translate:0 -4px}}
-#next{display:block;width:100%;background:var(--bg);border-radius:18px;padding:12px 16px;text-align:left;font-weight:800;font-size:17px;line-height:1.25;margin-top:8px}
-#next small{display:block;font-size:14px;font-weight:500;color:var(--dim)}
-.plan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding-block:12px 6px;font-size:15px}
-.plan div{display:flex;align-items:center;gap:4px}
-.plan div button{width:44px;height:44px;border-radius:50%;background:var(--soft);font-weight:800;font-size:20px}
-.plan label{display:flex;align-items:center;gap:8px;min-height:44px}
-.plan input{width:22px;height:22px;accent-color:var(--link)}
-#sum{color:var(--dim);font-size:15px;padding-bottom:12px}
-.stage{background:var(--soft);border-radius:20px;margin-bottom:10px;scroll-margin-top:10px}
+.next{grid-column:1/-1;background:var(--fill);border-radius:20px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.next div{flex:1 1 220px}
+.next small{color:var(--dim);font-size:14px;display:block}
+.next b{font-size:19px;font-weight:600;line-height:1.25;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 3px 0 var(--lip);font-weight:600;text-decoration:none;color:var(--ink)}
+.btn:active{translate:0 2px;box-shadow:0 1px 0 var(--lip)}
+.btn.main{background:#006bb8;color:#fff;border-color:#006bb8;box-shadow:0 3px 0 #004a80}
+.btn[aria-pressed=true]{background:var(--pale);color:var(--blue);border-color:var(--blue)}
+
+.strip{margin-top:12px;padding:16px;display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.strip button{flex:1 0 116px;position:relative;scroll-snap-align:center;font-weight:500;font-size:14.5px;line-height:1.25;padding:0 5px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.strip button+button::before{content:"";position:absolute;top:44px;right:calc(50% + 44px);left:calc(-50% + 44px);border-top:2px solid var(--line)}
+.tile{position:relative;width:88px;height:88px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 0 var(--lip);display:grid;place-items:center}
+.tile svg{width:54px}
+.tile em{position:absolute;right:-6px;bottom:-6px;font-style:normal;font-size:13px;font-weight:600;background:var(--pale);color:var(--blue);border-radius:9px;padding:2px 8px}
+.now .tile{border:2px solid var(--blue)}.now em{background:#006bb8;color:#fff}
+
+.wave{display:block;width:100%;height:8px;margin:20px 0 14px;background:var(--line);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4q6-5 12 0t12 0' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4q6-5 12 0t12 0' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:flex;background:var(--fill);border-radius:16px;padding:4px}
+.seg button{min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;color:var(--dim)}
+.seg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0003}
+.pace{display:flex;align-items:center;gap:8px;font-size:15px}
+.pace .btn{width:44px;min-height:44px;padding:0;font-size:19px}
+#sum{flex-basis:100%;color:var(--dim);font-size:15px}
+
+.stage{margin-bottom:12px;overflow:clip;scroll-margin-top:10px}
 .stage h2{font-size:inherit}
-.top{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px 10px 10px;min-height:68px;border-radius:20px}
-.ring{font-style:normal;flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) var(--p,0%),var(--line) 0)}
-.ring b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--dark);font-weight:800;font-size:18px}
-.top span{flex:1;font-weight:800;font-size:18px;line-height:1.2}
-.top small{display:block;font-weight:500;font-size:14px;color:var(--dim);margin-top:2px}
-.top svg{flex:none;width:20px;transition:rotate .15s}
-.top[aria-expanded=true] svg{rotate:180deg}
-.in2{padding:0 10px 12px}
-.in2>p{padding:0 4px 4px}
-.in2 h3{font-size:15px;font-weight:800;padding:10px 4px 6px}
-.task{background:var(--bg);border-radius:14px;margin-bottom:6px}
+.top{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;min-height:80px}
+.top svg.px{flex:none;width:46px}
+.top span{flex:1;font-size:19px;font-weight:600;line-height:1.25}
+.top small{display:block;font-size:14px;font-weight:400;color:var(--dim)}
+.side{color:var(--blue);font-weight:600}
+.chev{flex:none;width:18px}
+.top[aria-expanded=true] .chev{rotate:180deg}
+.body{padding:0 12px 14px}
+.body>p{padding:0 6px 4px;max-width:68ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:start}
+.body h3{font-size:15px;font-weight:600;color:var(--dim);padding:12px 6px 8px}
+
+.task{background:var(--fill);border-radius:16px;margin-bottom:8px}
 .row{display:flex}
-.tick{flex:none;width:48px;display:grid;place-items:center;padding:0}
-.tick b{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;color:transparent;font-size:15px;line-height:1}
-.name{flex:1;text-align:left;padding:8px 12px 8px 0;min-height:50px;font-weight:700;line-height:1.25}
-.name small{display:block;font-weight:500;font-size:13.5px;color:var(--dim)}
-.done .tick b{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.tick{flex:none;width:50px;display:grid;place-items:center}
+.tick i{width:26px;height:26px;border-radius:9px;border:2px solid var(--dim);background:var(--card);display:grid;place-items:center;color:transparent;font:700 15px/1 Figtree,sans-serif}
+.name{flex:1;text-align:left;padding:10px 14px 10px 0;min-height:54px;font-weight:600;line-height:1.3}
+.name small{display:block;font-weight:400;font-size:14px;color:var(--dim)}
+.done .tick i{background:var(--ok);border-color:var(--ok);color:var(--card)}
 .done .name{color:var(--dim)}
-.doing .tick b{border-color:var(--pop);background:radial-gradient(var(--pop) 45%,#0000 50%)}
+.doing .tick i{border-color:var(--blue);box-shadow:inset 0 0 0 5px var(--card);background:var(--blue)}
 .skip .name{text-decoration:line-through;color:var(--dim)}
-.more{padding:0 14px 14px 48px}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.acts>*{min-height:44px;border-radius:22px;padding:0 16px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none;background:var(--soft);color:var(--ink)}
-.acts a{background:var(--dark);color:#fff;box-shadow:0 0 0 1.5px var(--line)}
-.acts [aria-pressed=true]{background:var(--pop);color:var(--dark)}
-textarea{display:block;width:100%;margin-top:10px;min-height:64px;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:10px;resize:vertical}
-.test{background:#ffb3a8;color:var(--dark)}
-.test .name,.test .name small,.test.done .name{color:var(--dark)}
-.test .tick b{border-color:var(--dark)}
-.test.done .tick b{background:var(--dark);color:#fff}
-.hide .opt{display:none}
-details{background:var(--soft);border-radius:20px;margin-bottom:10px;padding:0 16px}
-summary{min-height:56px;display:flex;align-items:center;font-weight:800;font-size:17px;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";margin-left:auto;font-size:24px}details[open] summary::after{content:"−"}
-details p{padding-bottom:12px}
-footer{padding-block:8px 36px;color:var(--dim);font-size:15px;text-align:center}
+.test{background:var(--pale)}
+.more{padding:0 14px 16px}
+.acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+textarea{display:block;width:100%;margin-top:14px;min-height:64px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;resize:vertical}
+
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.col{padding:12px;min-height:200px}
+.col.over{border-color:var(--blue);background:var(--pale)}
+.col h2{font-size:17px;font-weight:600;display:flex;justify-content:space-between;padding:4px 6px 12px}
+.col h2 span{color:var(--dim);font-weight:400}
+.col .task{cursor:grab}
+.col .name{padding:12px 14px 4px}
+.col .move{display:flex;gap:8px;padding:6px 12px 12px}
+.col .move .btn{min-height:44px;font-size:14.5px;padding:0 14px}
+.empty{color:var(--dim);padding:18px 8px;text-align:center}
+select{min-height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);padding:0 12px;max-width:100%}
+.pick{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:12px;font-weight:600}
+.pick p{font-weight:400;color:var(--dim);font-size:15px}
+
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.guide section{padding:clamp(18px,2.6vw,26px)}
+.guide h2{font-size:26px;margin-bottom:10px}
+.guide p+p,.guide li+li{margin-top:10px}
+.guide ul{padding-left:20px}
+.wide{grid-column:1/-1}
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin-top:6px}
+.news h3{font-size:17px;font-weight:600;margin-bottom:4px}
+footer{color:var(--dim);font-size:15px;text-align:center;padding-top:22px}
 footer a{display:inline-block;padding-block:11px}
-#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--dark);color:#fff;box-shadow:0 0 0 1.5px #6d5fa0;border-radius:24px;display:flex;align-items:center;padding-left:18px;max-width:calc(100vw - 32px);width:max-content}
+#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1c1c1c;color:#fff;border:1px solid #55555c;border-radius:16px;display:flex;align-items:center;padding-left:18px;width:max-content;max-width:calc(100vw - 28px)}
 #toast[hidden]{display:none}
-#toast button{min-height:46px;padding:0 18px;font-weight:800;text-decoration:underline}
-@media(prefers-reduced-motion:reduce){#bot{animation:none}.top svg{transition:none}}
+#toast button{min-height:46px;padding:0 18px;font-weight:600;text-decoration:underline}
+@media(max-width:760px){
+ .cols,.guide,.news{grid-template-columns:minmax(0,1fr)}
+ .board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px;scrollbar-width:none}
+ .col{flex:0 0 84%;scroll-snap-align:start}
+ .seg{width:100%}.seg button{flex:1;padding:0 8px}
+ .hero p{font-size:15.5px}
+}
+@media(prefers-reduced-motion:reduce){#bot{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="in">
- <h1>GPU kernel roadmap</h1>
- <p>Nine small stages, from your first CUDA thread to a kernel you can show people.</p>
- <svg id="trail" viewBox="0 20 360 110" role="img" aria-label="A road with nine stops"></svg>
- <button id="next"></button>
-</div></header>
-
-<main class="in" id="main">
- <div class="plan">
-  <div role="group" aria-label="Hours a week"><button id="less" aria-label="Fewer hours">−</button><span id="hpw" aria-live="polite"></span><button id="plus" aria-label="More hours">+</button></div>
-  <label for="core"><input type="checkbox" id="core"> Hide optional</label>
+<div class="in">
+<header>
+ <div class="hero card">
+  <div><h1>Interpretability roadmap</h1><p>Learn to build a transformer, then find out what happens inside it. Attention, inference and GPU kernels are stops on the way.</p></div>
+  <div id="bot"></div>
+  <div class="next" id="next"></div>
  </div>
- <p id="sum" aria-live="polite"></p>
- <div id="road"></div>
-
- <details><summary>Where can this lead?</summary>
-  <p>You don't need to choose now. The same finished kernel helps with all four.</p>
-  <p><b>Frontier lab.</b> Labs want evidence that you made something faster. Anthropic's <a href="https://job-boards.greenhouse.io/anthropic/jobs/4020350008" target="_blank" rel="noopener">Performance Engineer listing</a> names GPU kernels for low-precision inference as a sample project. It also asks for significant engineering or ML experience. Checked 30 December 2026.</p>
-  <p><b>PhD.</b> <a href="https://timdettmers.com/2018/11/26/phd-applications/" target="_blank" rel="noopener">Tim Dettmers' guide</a> (2018) says recommendations and research experience usually decide it. Reproduce one systems paper, find where the method stops working, and send that short report to a professor who works on it.</p>
-  <p><b>MS.</b> A finished project gives you something specific to write about. Rules differ by program, so check each program's own page.</p>
-  <p><b>Inference engineer.</b> The shortest step from here. Add the <a href="https://fanout.sh/course/inference" target="_blank" rel="noopener">Fanout modules</a> on batching, KV cache, quantization and multi-GPU serving.</p>
- </details>
- <details><summary>About the book and the lessons</summary>
-  <p>The book is <a href="https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1" target="_blank" rel="noopener">Programming Massively Parallel Processors</a>, 5th edition, by Hwu, Kirk and El Hajj. You only need 14 of its chapters, and each one appears in the stage where it helps.</p>
-  <p>TrenTorch cites the 4th edition, so its chapter numbers can differ. Fanout lessons need a Pro login. Reading times are TrenTorch's own. Stage hours are estimates.</p>
- </details>
+ <nav class="strip card" id="strip" aria-label="Stages"></nav>
+</header>
+<i class="wave"></i>
+<main>
+ <div class="bar">
+  <div class="seg" id="seg" role="group" aria-label="View"><button data-v="road">Road</button><button data-v="board">Board</button><button data-v="guide">Guide</button></div>
+  <div class="pace" role="group" aria-label="Hours a week"><button class="btn" id="less" aria-label="Fewer hours">−</button><span id="hpw" aria-live="polite"></span><button class="btn" id="plus" aria-label="More hours">+</button></div>
+  <p id="sum" aria-live="polite"></p>
+ </div>
+ <div id="view"></div>
+ <div id="guide" class="guide" hidden>
+  <section class="card"><h2 class="serif">What is it?</h2>
+   <p>We train AI models, but nobody writes their rules by hand. The model finds its own rules, and they end up as billions of numbers. Mechanistic interpretability is the work of opening the model and finding out what those numbers do.</p>
+   <p>Think of a biologist with a microscope. The model is the living thing, and you are looking for the parts that do a job.</p></section>
+  <section class="card"><h2 class="serif">Why does it matter for safety?</h2>
+   <p>A model can say one thing and "know" another. If you only read its answers, you can miss that. If you can also read its insides, you have a second way to check.</p>
+   <p>Nobody can fully do this yet. That is the honest state of the field, and also why new people are useful.</p></section>
+  <section class="card wide"><h2 class="serif">What are people working on now?</h2>
+   <div class="news">
+    <div><h3>Checking models before release</h3><p>Anthropic built a tool that turns a model's inner numbers into readable text. In a test game with a hidden bad motive, checkers with the tool found it 12 to 15% of the time. Without it, they found it less than 3% of the time. The authors call this game a toy example. <a href="https://www.anthropic.com/research/natural-language-autoencoders" target="_blank" rel="noopener">May 2026</a></p></div>
+    <div><h3>Useful now, not perfect later</h3><p>Google DeepMind's team stopped trying to fully reverse-engineer models. They now pick a real safety problem and measure if their method helps. <a href="https://www.alignmentforum.org/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability" target="_blank" rel="noopener">December 2025</a></p></div>
+    <div><h3>Tracing one answer</h3><p>Circuit tracing draws a map of the steps between a prompt and an answer. You can try it in your browser on <a href="https://www.neuronpedia.org/" target="_blank" rel="noopener">Neuronpedia</a>. <a href="https://transformer-circuits.pub/2025/attribution-graphs/methods.html" target="_blank" rel="noopener">2025 paper</a></p></div>
+    <div><h3>Finding secrets</h3><p>Researchers train a model to hide a secret word, then try to pull it out from the inside. It is a small, safe way to practise lie detection. <a href="https://arxiv.org/abs/2505.14352" target="_blank" rel="noopener">2025 paper</a></p></div>
+   </div></section>
+  <section class="card"><h2 class="serif">Can it lead to a job?</h2>
+   <p>It can, but it is a small field, so don't bet on one lab. Neel Nanda, who leads DeepMind's team, says good public work is your best credential for jobs, PhDs and mentors.</p>
+   <p>Two programs train newcomers. <a href="https://www.matsprogram.org/apply" target="_blank" rel="noopener">MATS</a> says you don't need earlier AI safety experience. <a href="https://job-boards.greenhouse.io/anthropic/jobs/5183044008" target="_blank" rel="noopener">Anthropic Fellows</a> says it takes people regardless of previous experience. Check their pages for dates.</p>
+   <p>The inference and kernel stages also teach skills that companies hire for on their own.</p></section>
+  <section class="card"><h2 class="serif">Feeling behind?</h2>
+   <p>Social media shows you results and hides the steps. You don't need to follow it all. This is enough:</p>
+   <ul><li>One guide: <a href="https://www.neelnanda.io/mechanistic-interpretability/getting-started" target="_blank" rel="noopener">How to become a mech interp researcher</a>.</li><li>One place for papers: <a href="https://transformer-circuits.pub/" target="_blank" rel="noopener">Transformer Circuits</a>.</li><li>One course with code: <a href="https://learn.arena.education/chapter1_transformer_interp/" target="_blank" rel="noopener">ARENA chapter 1</a>.</li></ul>
+   <p>The guide says to spend a month or less on basics, then start tiny projects. You learn the rest when a project needs it.</p></section>
+ </div>
 </main>
-<footer class="in"><p>Your ticks and notes stay in this browser.</p><a href="https://github.com/roshan-shaik-ml">Made by roshan-shaik-ml on GitHub</a></footer>
+<footer><p>Your ticks and notes stay in this browser. Stage hours are estimates. Fanout lessons need a Pro login.</p><a href="https://github.com/roshan-shaik-ml">roshan-shaik-ml on GitHub</a></footer>
+</div>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 
 <script>
 {
 const $=i=>document.getElementById(i);
-const TT='https://trentorch.com/modules/gpu/theory/',CU='https://trentorch.com/ide/cuda-',FO='https://fanout.sh/lesson/inference%2F',FP='https://fanout.sh/playground/';
-const PM='https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1';
-// builders: r = TrenTorch chapter, k = TrenTorch kernel, f = Fanout lesson, p = Fanout problem, b = book, g = anything else
-const r=(s,t,m,w,o)=>({id:'t-'+s,t,src:'TrenTorch chapter · '+m+' min',url:TT+s,w,o});
-const k=(s,t,d,w,o)=>({id:'k-'+s,t,src:'TrenTorch kernel · '+d,url:CU+s,w,o});
-const f=(s,t,w,o)=>({id:'f-'+s,t,src:'Fanout lesson',url:FO+s,w,o});
-const p=(s,t,w,o)=>({id:'p-'+s,t,src:'Fanout CUDA problem',url:FP+s,w,o});
-const b=(s,t,w,o)=>({id:'b-'+s,t:'Book: '+t,src:'Programming Massively Parallel Processors',url:PM,w,o});
-const g=(id,t,src,url,w,o)=>({id,t,src,url,w,o});
-const B='beginner',I='intermediate',A='advanced',O=1;
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+// ---------- pixel art: one letter per pixel ----------
+const INK={k:'var(--px)',b:'#4a86dc',l:'#a5cbf5',w:'#ffffff',r:'#e5384f',v:'#5540d6'};
+const px=m=>{const r=m.trim().split(/\s+/);return `<svg class="px" viewBox="0 0 ${r[0].length} ${r.length}" aria-hidden="true">${r.map((q,y)=>[...q].map((c,x)=>INK[c]?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${INK[c]}"/>`:'').join('')).join('')}</svg>`};
+const ART=[
+`..kkkkkkkk.. ..kllllllk.. ..kkkkkkkk.. .....kk..... .kkkkkkkkkk. .kbbbbbbbbk. .kbwwbbwwbk. .kkkkkkkkkk. .....kk..... kkkkkkkkkkkk kvvvvrrvvvvk kkkkkkkkkkkk`,
+`...kkkkk.... ..klllllk... .kllwwlllk.. kllwllllllk. klwlllrlllk. klllllrlllk. kllllrrrllk. .klllllllk.. ..klllllkk.. ...kkkkkvvk. ........kvvk ..........kk`,
+`............ ....kkkk.... ..kkllllkk.. .kwwwwwwwwk. kwwwbbbbwwwk kwwbbkkbbwwk kwwbbkwbbwwk kwwwbbbbwwwk .kwwwwwwwwk. ..kkllllkk.. ....kkkk.... ............`,
+`....kkkk.... ..kkllllkk.. .kllwllwllk. .kllllllrlk. klwllllrllwk kllllrrllllk klllkkrllllk klwlkkllllwk .kllllllllk. .kbbbbbbbbk. ..kkbbbbkk.. ....kkkk....`,
+`..k..k..k... ..k..k..k... .kkkkkkkkkk. .kbbbbbbbbk. kkbvvvvvvbkk .kbvrrwwvbk. .kbvrrwwvbk. kkbvwwrrvbkk .kbvvvvvvbk. .kbbbbbbbbk. .kkkkkkkkkk. ..k..k..k...`,
+`....kkkk.... ...k....k... .kkkkkkkkkk. kbbbbbbbbbbk kbllllllllbk kbbbbbbbbbbk kkkkkwwkkkkk kvvvkrrkvvvk kvvvkkkkvvvk kvvvvvvvvvvk kvvvvvvvvvvk kkkkkkkkkkkk`,
+`...kkkkkk... ....klwk.... ....klwk.... ....klwk.... ...kllwlk... ...klllwk... ..kvvvvvvk.. ..kvrvvvvk.. .kvvvvrvvvk. .kvrvvvvrvk. .kvvvrvvvvk. ..kkkkkkkk..`];
+$('bot').innerHTML=px(`....k..k..k... ....k..k..k... ..kkkkkkkkkk.. .kbbbbbbbbbbk. kkbwwwwwwwwbkk .kbwkkwwkkwbk. .kbwkkwwkkwbk. kkbwwwwwwwwbkk .kbrkwwwwkrbk. .kbwwkkkkwwbk. kkbbbbbbbbbbkk ..kkkkkkkkkk.. ...kk....kk... ..kkk....kkk..`);
 
+// ---------- the path ----------
+const TT='https://trentorch.com/modules/gpu/theory/',CU='https://trentorch.com/ide/cuda-',FO='https://fanout.sh/lesson/inference%2F',FI='https://fanout.sh/course/inference?module=module-',AR='https://learn.arena.education/chapter1_transformer_interp/',AX='https://arxiv.org/abs/';
+const g=(id,t,src,url,w,o)=>({id,t,src,url,w,o});
+const r=(s,t,m,w,o)=>g('t-'+s,t,'TrenTorch · '+m+' min',TT+s,w,o),k=(s,t,w,o)=>g('k-'+s,t,'TrenTorch kernel',CU+s,w,o),f=(s,t,w,o)=>g('f-'+s,t,'Fanout lesson',FO+s,w,o);
+const O=1;
 const S=[
-{n:'How a GPU works',h:6,d:'Learn the hardware first, so later speed-ups make sense.',
- l:[r('what-is-gpu-programming','What even is GPU programming?',4,'A short map of the whole track. Read it in one sitting.'),
-  r('why-gpus-exist','Why GPUs exist',40,'Shows why a GPU trades single-thread speed for total throughput.'),
-  r('simt-host-and-device-pcie','SIMT, host and device, PCIe',45,'Data must cross PCIe before the GPU can use it. For small jobs, that copy costs more than the work.'),
-  r('inside-the-chip','Inside the chip',40,'Streaming multiprocessors, cores and schedulers. Draw the chip from memory after you read it.'),
-  r('the-memory-hierarchy-at-a-glance','The memory hierarchy at a glance',40,'Most kernel work is about which memory level you read from. Learn the rough sizes and speeds.'),
-  r('the-performance-calculator','The performance calculator',40,'Predict a kernel\'s time before you run it. You will use this skill in every later stage.'),
-  b('1-2','chapters 1 and 2','Introduction, then heterogeneous data parallel computing. Read after the TrenTorch chapters.')],
- r:[g('x-pointers','C++ pointers refresher','learncpp.com','https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/','Do this first if pointers and arrays feel rusty. Every CUDA kernel here takes raw pointers.',O),
-  k('vector-addition','Vector Addition',B,'Your first kernel. Focus on the global index and the bounds check, because every kernel reuses both.'),
-  r('the-calculation-workbook','Calculation workbook','self-paced','Practice sums on bandwidth, warps and occupancy, with worked answers. Good for short sessions.',O)],
- g:['Predict before you run','On paper, estimate how long an A100 needs to add two arrays of 2²⁷ floats. Name the limit: memory or compute.','Pass if your answer uses bytes moved divided by memory bandwidth. Three arrays move, so count all three.']},
-{n:'Threads, blocks and warps',h:8,d:'How your code is split across thousands of threads.',
- l:[r('threads-blocks-grids-and-indexing','Threads, blocks, grids and indexing',45,'Covers how each thread finds its own element. Work the 2D index by hand once.'),
-  r('how-blocks-land-on-sms','How blocks land on SMs',35,'Blocks run in any order, so your code must never depend on that order.'),
-  r('warps-and-lockstep','Warps and lockstep',40,'32 threads move together. This one fact explains divergence, coalescing and shuffles.'),
-  r('occupancy-and-resource-limits','Occupancy and resource limits',45,'Registers and shared memory limit how many warps can wait on an SM at once.'),
-  r('the-host-side','The host side',40,'Allocation, copies, launches and error checks around a kernel.'),
-  b('3-4','chapters 3 and 4','Multidimensional grids, then compute architecture and scheduling.')],
- r:[k('matrix-addition','Matrix Addition',B,'2D indexing. Swap the loop order on purpose and see what the report says.'),
-  k('outer-product','Outer Product',B,'Two inputs with different shapes. A clean test of your indexing.'),
-  k('hadamard-product','Hadamard Product',B,'Quick extra practice with an elementwise map.',O),
-  k('block-size-sweep','Block-Size Sweep',I,'Change only the block size and watch what moves. This is your first real experiment.')],
- g:['Explain the wasted lanes','Without notes, explain why a block of 100 threads wastes part of the GPU.','Pass if you say this: 100 threads need 4 warps of 32, which is 128 lanes, so 28 lanes do nothing.']},
-{n:'Branches, barriers and races',h:8,d:'Write kernels that are correct every time, not just most times.',
- l:[r('warp-divergence','Warp divergence',50,'When a warp splits at an if, it runs both sides one after the other.'),
-  r('barriers-and-divergent-barriers','Barriers and divergent barriers',50,'All threads in the block must reach the barrier. If some do not, results depend on luck.'),
-  r('memory-ordering-fences-and-atomics','Memory ordering, fences and atomics',55,'The hardest chapter so far. Read it once now and again after stage 5.')],
- r:[k('relu','ReLU',B,'Write it with a branch, then without one.'),
-  k('leaky-relu','Leaky ReLU',B,'More practice with select instead of branch.',O),
-  k('argmax','Argmax',I,'You carry a value and its index together, which makes ties and races interesting.'),
-  k('bug-hunt-out-of-bounds','Bug hunt: out of bounds',B,'A kernel that reports success and still damages memory.'),
-  k('bug-hunt-shared-memory-race','Bug hunt: shared-memory race',I,'A missing barrier. Learn what the symptom looks like.'),
-  k('bug-hunt-divergent-barrier','Bug hunt: divergent barrier',I,'A barrier inside a condition. It can seem to work, and it is still a bug.')],
- g:['Solve the bug hunts without hints','Fix all three bug hunts and say which symptom gave each one away.','Pass if you can name the cause before you edit any code.']},
-{n:'Memory performance',h:10,d:'The most important stage. Fast kernels are mostly about memory.',
- l:[r('global-memory-coalescing','Global memory coalescing',60,'Neighbouring threads should read neighbouring addresses. The chapter includes timings from a real GPU.'),
-  r('roofline-memory-bound-or-compute-bound','Roofline: memory-bound or compute-bound',55,'Tells you which optimization can help and which can\'t.'),
-  r('float-vs-float4-vectorized-access','float vs float4',40,'Read more data per request.',O),
-  r('shared-memory-and-tiling','Shared memory and tiling',55,'Load a tile once and reuse it many times. This idea powers matmul and FlashAttention.'),
-  r('bank-conflicts','Bank conflicts',40,'Shared memory gets slow when threads hit the same bank.'),
-  r('registers-local-memory-constant-and-read-only-cache','Registers, local and constant memory',45,'The small memories closest to the cores.'),
-  b('5-6','chapters 5 and 6','Memory architecture and data locality, then performance considerations. Read both slowly.')],
- r:[k('matrix-transpose','Matrix Transpose',I,'Either the read or the write has a bad stride. Tiling fixes it.'),
-  k('matrix-multiplication','Matrix Multiplication',I,'Write the simple version first. You need a baseline to beat.'),
-  k('tiled-matrix-multiplication','Tiled Matrix Multiplication',A,'The grader checks that you use fewer than a quarter of the naive global loads.'),
-  k('relu-float4','ReLU with float4',I,'A short test of vectorized access.',O),
-  k('1d-convolution','1D Convolution',B,'Neighbour reads, with edges to handle.',O)],
- g:['Stop or continue: tiled matmul from an empty file','Write it with no help, then say if it is limited by memory or compute.','Pass if it is accepted and your roofline argument uses numbers. If you passed and disliked the work, stopping here is a good result.']},
-{n:'Parallel patterns',h:24,d:'A small set of shapes that most kernels are built from.',
- l:[r('map-elementwise-kernels','Map: elementwise kernels',45,'You already know most of this. Skim it.',O),
-  r('reduction','Reduction',60,'Combine many values into one, first in a block and then across blocks.'),
-  r('row-wise-ops-softmax-normalization-loss','Softmax, normalization, loss',60,'The row-wise operations inside every transformer.'),
-  r('stencils-and-convolution','Stencils and convolution',60,'Each output reads its neighbours, so reuse matters.'),
-  r('histogram-and-atomics','Histogram and atomics',45,'Many threads update the same bins. Private copies beat constant fighting.'),
-  r('prefix-sum-scan','Prefix sum (scan)',60,'Looks sequential, but runs in parallel. Sorting and filtering depend on it.'),
-  r('the-matrix-multiplication-ladder','The matrix multiplication ladder',90,'The best chapter for kernel optimization: one problem, improved step by step.'),
-  r('sorting-day-why-quicksort-struggles-on-gpus','Sorting on GPUs',75,'Shows why a good CPU algorithm can be a bad GPU algorithm.'),
-  r('sparse-matrices-and-spmv','Sparse matrices and SpMV',55,'Skip this if you are behind schedule.',O),
-  r('graph-traversal-bfs','Graph traversal (BFS)',55,'Skip this if you are behind schedule.',O),
-  b('7-11','chapters 7 to 11','Convolution, stencil, histogram, reduction and scan. Read each one next to its TrenTorch chapter.'),
-  b('23','chapter 23','Advanced optimizations for matrix multiplication, new in the 5th edition. Read after the matmul ladder.')],
- r:[k('dot-product','Dot Product across blocks',I,'Your first reduction that spans many blocks.'),
-  k('softmax','Softmax',I,'Subtract the row maximum first, or large values overflow.'),
-  k('layer-normalization','Layer Normalization',I,'Two reductions per row. Can you do it in one pass?'),
-  k('2d-convolution','2D Convolution',I,'Neighbour reads in two directions.'),
-  k('histogram','Histogram',I,'Compare atomics with private bins.'),
-  k('prefix-sum-scan','Prefix Sum (Scan)',A,'Draw the tree on paper before you write code.'),
-  k('matmul-thread-coarsening','Matmul with Thread Coarsening',A,'Give each thread more outputs, so it reuses each load.'),
-  k('bitonic-sort','Bitonic Sort',A,'A fixed pattern of comparisons that suits lockstep warps.'),
-  k('radix-sort','Radix Sort (via Scan)',A,'Uses your scan. A strong extra if you enjoyed sorting.',O),
-  g('g-rent','Rent a GPU and time your matmuls','Real hardware','https://docs.nvidia.com/cuda/cuda-programming-guide/','Rent an NVIDIA GPU by the hour and run your three matmul versions. Use GPU events, warm up first, and report the median of ten runs. Shut the machine down when you finish.')],
- g:['Beat your own baseline on a real GPU','Write a predicted time next to each matmul version, then measure it.','Pass if tiled beats naive, and you can explain every prediction that was wrong by more than two times.']},
-{n:'Attention, fusion and multi-GPU',h:24,d:'Connect single kernels to the way models really run.',
- l:[r('warp-level-primitives','Warp-level primitives',45,'Threads in a warp can swap registers directly, with no shared memory.'),
-  r('streams-and-overlap','Streams and overlap',45,'Copy and compute at the same time.'),
-  r('kernel-fusion-and-attention','Kernel fusion and attention',70,'Join small kernels, so data stays close to the cores.'),
-  r('multi-gpu-and-nccl','Multi-GPU and NCCL',90,'Collectives, and why every rank must call the same thing in the same order.'),
-  r('debugging-and-the-profiling-mindset','Debugging and the profiling mindset',80,'Covers sanitizers, guard words and correct timing. It explains Nsight but does not run it, so stage 7 fills that gap.'),
-  r('launch-overhead-cuda-graphs-and-dynamic-parallelism','Launch overhead and CUDA Graphs',60,'Many tiny launches can cost more than the work inside them.'),
-  r('numerical-precision-and-mixed-precision','Numerical precision',55,'Number formats that are fast and still correct. Low-precision kernels depend on this.'),
-  r('multi-gpu-cuda-programming','Multi-GPU CUDA programming',55,'More detail after the NCCL chapter.',O),
-  r('llm-inference-on-the-gpu','LLM inference on the GPU',60,'The bridge from kernels to serving a language model.'),
-  r('capstone-a-fused-mlp-block','Capstone chapter: a fused MLP block',120,'Read each step, and try it before you see the answer.'),
-  b('18-19','chapters 18 and 19','Deep learning, then the multi-GPU API chapter that is new in the 5th edition.')],
- r:[k('warp-shuffle-reduction','Warp-Shuffle Reduction',I,'Redo your reduction without shared memory.'),
-  k('fused-scale-mask-softmax','Fused Scale + Mask + Softmax',A,'Three operations in one pass.'),
-  k('mini-attention','Mini Attention',A,'QKᵀ, softmax, then multiply by V. The heart of a transformer.'),
-  k('multi-gpu-allreduce','Multi-GPU AllReduce',I,'The collective behind data-parallel training.'),
-  k('bug-hunt-nccl-deadlock','Bug hunt: NCCL deadlock',A,'Ranks disagree, and the job hangs.'),
-  k('data-parallel-gradient-averaging','Gradient Averaging',A,'AllReduce used for its real job.',O),
-  k('capstone-fused-mlp-block','Capstone: Fused MLP Block',A,'Puts tiling, fusion and precision into one kernel.')],
- g:['Defend your capstone','Explain what fusion saved, in bytes of memory traffic.','Pass if the capstone is accepted, and you can count the reads and writes that fusion removed.']},
-{n:'Profilers and Triton',h:24,d:'Move from simulators to the tools that working kernel engineers use.',
- l:[f('12-01','Stop guessing: a profiling workflow','Set up the habit first: measure, name the limit, change one thing.'),
-  f('12-03','Nsight Systems','A timeline of the whole program. Look for gaps between kernels.'),
-  f('12-04','Nsight Compute','Hardware counters for one kernel. This is your proof when you claim a speed-up.'),
-  f('12-06','GPU execution and memory hierarchy','A review of stages 1 to 4.',O),
-  f('12-07','Roofline on real workloads','The same roofline idea, now with measured numbers.'),
-  f('13-02','Triton programming model','You write one program per tile, in Python, and Triton handles the threads.'),
-  f('13-03','Coalescing, tiling and reductions','See which of your CUDA tricks Triton does for you.'),
-  f('13-07','Benchmark against PyTorch','A fair baseline is harder than it looks.')],
- r:[g('g-nsight','Profile your tiled matmul','Real hardware','https://docs.nvidia.com/nsight-compute/','Run Nsight Compute on your naive and tiled versions. Find the counter that explains the difference.'),
-  g('g-triton','Official Triton tutorials','Triton docs','https://triton-lang.org/main/getting-started/tutorials/index.html','Do vector add, fused softmax and matmul. Run them on the rented GPU.'),
-  f('13-05','Softmax and RMSNorm in Triton','Compare the length and speed with your CUDA softmax.'),
-  f('13-06','RoPE and fused operators','Fusion again, now in Triton.'),
-  p('welford-block-layernorm','Layer norm from warp statistics','A hard CUDA problem linked from the softmax lesson.',O),
-  f('13-08','Challenge: a real inference kernel','Treat it as a rehearsal for stage 9.')],
- g:['Write a one-page bottleneck report','Name one limit in one kernel, and prove it with a profiler counter.','Pass if a reader can see the claim, the counter and the fix without asking you a question.']},
-{n:'FlashAttention and compilers',h:8,d:'Read famous kernel work with the skills you now have.',
- l:[f('14-02','Tiled attention and online softmax','The key trick: softmax without the full row in memory.'),
-  f('14-03','FlashAttention','Learn the idea here, then read the paper.'),
-  g('a-flash','FlashAttention paper','arXiv 2205.14135','https://arxiv.org/abs/2205.14135','Read the algorithm and the I/O analysis. You should recognise your own tiling work.'),
-  g('a-flash2','FlashAttention-2 paper','arXiv 2307.08691','https://arxiv.org/abs/2307.08691','Better work splitting across threads and blocks.',O),
-  f('15-02','torch.compile and kernel fusion','See what the compiler already does, so you don\'t repeat it by hand.'),
-  f('15-04','CUDA Graph capture and replay','Removes launch overhead from the decode loop.')],
- r:[p('split-k-gemm','Split-K matrix multiply','Split the inner sum when the output is small.'),
-  p('merge-path-partition','Merge path partition','Split a merge into equal pieces of work.'),
-  p('cuda-sim-tiled-transpose','Tiled transpose','You have solved this once. Do it again from memory.'),
-  p('segmented-scan','Segmented scan','A harder form of your prefix sum.',O),
-  g('p-all','All 27 Fanout CUDA problems','Fanout playground','https://fanout.sh/playground?course=cuda','Choose more unseen problems when you want extra practice.',O)],
- g:['Solve three unseen problems','Use no hints and no solutions. This checks skill, not memory.','Pass if all three are accepted. If one fails, go back to the stage it came from.']},
-{n:'Ship one real kernel',h:32,d:'This is the part other people can see.',
- l:[g('m-lect','GPU MODE lectures','GitHub and YouTube','https://github.com/gpu-mode/lectures','Pick the two or three lectures that match your kernel. Don\'t watch them all.'),
-  g('m-ref','GPU MODE reference kernels','GitHub','https://github.com/gpu-mode/reference-kernels','Competition problems with reference code. A good place to find a target.'),
-  f('29-01','How to read a systems paper','Useful if your kernel comes from a paper.'),
-  f('29-06','Run ablations','Turn off one optimization at a time to show which one mattered.',O)],
- r:[g('s-pick','Pick one kernel and one GPU','Your project','','Keep it small: one operation, one data type, one GPU. Low-precision matmul, softmax and attention are all good choices.'),
-  g('s-base','Measure an honest baseline','Your project','','Compare with PyTorch or the best library version, not only with your own slow one.'),
-  g('s-opt','Optimize with evidence','Your project','','For each change, save the profiler result from before and after. Keep the changes that failed too.'),
-  g('s-pub','Publish code and write-up','Your project','','Include the problem, the limit, each change, the final numbers and the exact commands to reproduce them.'),
-  g('s-pr','Open a pull request','vLLM or similar','https://github.com/vllm-project/vllm','Start with a small fix or a benchmark. Review from maintainers teaches you a lot.',O)],
- g:['A stranger can reproduce it','Ask someone to run your benchmark from the README alone.','Pass if they get your result without messaging you. You now have something real to show a lab or a professor.']}
+{n:'Build a transformer',h:24,d:'You can\'t look inside a machine you have never built. So build a small one first.',
+ l:[g('i-intuit','Core AI Intuitions','Fanout · 4 lessons','https://fanout.sh/course/ai','Module 2 of the AI research course. A light start before the maths.'),
+  g('i-grad','Finish the gradients lessons','Fanout · AI research, module 1','https://fanout.sh/course/ai','Finish the gradient lessons, then move on. You don\'t need all 17 lessons of the module today.'),
+  g('i-lin','Linear algebra that matters','Fanout · 11 lessons','https://fanout.sh/course/ml-math','Do modules 4 to 7. Know three things well: change of basis, rank, and SVD. They appear in almost every interpretability paper.'),
+  g('i-tf','Transformers','Fanout · 5 lessons','https://fanout.sh/course/ai','Module 6: tokens, attention, positions, and a small GPT from scratch.')],
+ r:[g('i-a00','Tensor warm-up','ARENA 0.0','https://learn.arena.education/','Practise einops and einsum in the Prerequisites section. All the later code uses them.'),
+  g('i-a11','Build GPT-2 from scratch','ARENA 1.1',AR+'01_transformers/','You write each part, then load the real GPT-2 weights into your own code. This is the big task of the stage.')],
+ g:['Write attention from memory','Open an empty file and write causal self-attention in PyTorch. You pass if its output matches the ARENA version on the same input.']},
+{n:'Look inside for the first time',h:24,d:'Now watch a small model work, and find a part that does a clear job.',
+ l:[g('i-neel','How to become a mech interp researcher','Neel Nanda · guide','https://www.neelnanda.io/mechanistic-interpretability/getting-started','Read the summary at the top today. Come back for the other parts when you reach them.'),
+  g('i-frame','A Mathematical Framework for Transformer Circuits','Anthropic · paper','https://transformer-circuits.pub/2021/framework/index.html','Slow reading, and worth it. Focus on the residual stream and on how attention heads work together.'),
+  g('i-induc','In-context Learning and Induction Heads','Anthropic · paper','https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html','An induction head sees "A B ... A" and predicts "B". It is the most famous small part found in a model.'),
+  g('i-primer','A Primer on the Inner Workings of Transformers','arXiv · reference',AX+'2405.00208','Don\'t read it in full. Use it to look up a technique when you forget one.',O)],
+ r:[g('i-a12','Intro to mech interp','ARENA 1.2',AR+'02_intro_mech_interp/','Do the first three sections. You learn TransformerLens, look at attention patterns, and change activations with hooks.'),
+  g('i-npedia','Explore Neuronpedia','In your browser','https://www.neuronpedia.org/','Pick a feature and read the texts that switch it on. Guess what it means, then look for a text that proves you wrong.')],
+ g:['Find an induction head yourself','Take a small model you have not studied. Find an induction head and turn it off. You pass if the model gets clearly worse at repeating patterns.']},
+{n:'Attention and its family',h:16,side:1,d:'Real models use many kinds of attention. If you study a model, you must know which kind it has.',
+ l:[f('02-02','Q, K, V and causal attention','The basic form again, now from the side of a running model.'),
+  g('i-mqa','Multi-query attention','arXiv · paper',AX+'1911.02150','All heads share one set of keys and values. It saves a lot of memory.'),
+  g('i-gqa','Grouped-query attention','arXiv · paper',AX+'2305.13245','The middle way: small groups of heads share keys and values. Many open models use it.'),
+  g('i-mla','Multi-head latent attention','DeepSeek-V2 · paper',AX+'2405.04434','Stores a small compressed version of keys and values. Read only the attention section.'),
+  g('i-slide','Sliding window attention','Mistral 7B · paper',AX+'2310.06825','Each token only looks back a fixed distance. Read only the attention section.',O)],
+ r:[g('i-3att','Write three kinds of attention','Your own code','','Start with your multi-head attention. Change the number of key and value heads to get grouped-query, then multi-query. One setting should switch between all three.'),
+  g('i-ds','DeepSeek V3 from scratch','Fanout · AI research, module 8','https://fanout.sh/course/ai','See how a modern model puts its parts together.',O)],
+ g:['Work out the memory on paper','A model has 32 layers and 8 key-value heads of size 128, in 16-bit. How big is the key-value cache for 4,096 tokens? You pass if you get 512 MiB and can explain each number.']},
+{n:'How inference works',h:16,side:1,d:'Your experiments run the model thousands of times. Learn what happens in each run.',
+ l:[g('i-tok','Understand One Token','Fanout · 6 lessons',FI+'02','Follow one token from input to output. This is also the best map for interpretability work.'),
+  g('i-kv','Prefill, decode and KV cache','Fanout · 7 lessons',FI+'03','The first pass reads the whole prompt. After that, the model handles one new token at a time.'),
+  g('i-quant','Quantization','Fanout · module 13','https://fanout.sh/course/inference','Smaller numbers, faster model. You use this idea in a project later.',O),
+  g('i-spec','Speculative decoding','Fanout · module 18','https://fanout.sh/course/inference','A small model guesses and the big model checks.',O)],
+ r:[f('03-04','Build a KV cache','Write it yourself, then check that the output stays the same.'),
+  g('i-hook','Use a hook with a KV cache','Your own code','','Save activations while the model writes text, once with the cache and once without. Compare the shapes. This surprises many people.')],
+ g:['Explain what your hook sees','With a KV cache on, how many token positions does a hook see in each decode step? You pass if you say one, and explain where the older tokens went.']},
+{n:'Kernels and FlashAttention',h:32,side:1,d:'See how attention really runs on a GPU. You need a taste of this, not the whole GPU world.',
+ l:[r('why-gpus-exist','Why GPUs exist',40,'A GPU is slow at one thing and very fast at thousands of things.'),
+  r('the-memory-hierarchy-at-a-glance','The memory hierarchy',40,'Most speed problems are memory problems. This is the key chapter.'),
+  r('threads-blocks-grids-and-indexing','Threads, blocks and indexing',45,'How each thread finds its own piece of work.'),
+  r('shared-memory-and-tiling','Shared memory and tiling',55,'Load a small tile once and use it many times. FlashAttention is built on this idea.'),
+  g('b-4-6','Book: chapters 4 to 6','Programming Massively Parallel Processors','https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1','Hardware, memory and performance. Read them only if you want more depth.',O),
+  f('14-02','Tiled attention and online softmax','The trick that makes FlashAttention possible.'),
+  f('14-03','FlashAttention','The same answer as normal attention, with far less memory traffic.'),
+  g('a-flash','FlashAttention paper','arXiv · paper',AX+'2205.14135','Read the introduction and the algorithm.')],
+ r:[k('vector-addition','Vector Addition','Your first kernel. Focus on the index and the bounds check.'),
+  k('softmax','Softmax','Subtract the largest value in the row first, or big numbers overflow.'),
+  k('matrix-multiplication','Matrix Multiplication','Write the simple version. You need something to beat.'),
+  k('tiled-matrix-multiplication','Tiled Matrix Multiplication','The same answer with far fewer memory loads.'),
+  k('mini-attention','Mini Attention','Everything in this stage, joined into one kernel.'),
+  f('14-06','Lab: compare attention backends','Measure how much FlashAttention helps.'),
+  g('i-gpu','The full GPU track','TrenTorch','https://trentorch.com/modules/gpu/theory/what-is-gpu-programming','If you love kernels, there is much more here. It is a different destination, so choose it on purpose.',O)],
+ g:['Why does FlashAttention hide the pattern?','Interpretability tools often show the attention pattern. FlashAttention never stores the whole pattern. You pass if you can explain why, and work out that one head needs 64 MiB for 4,096 tokens in 32-bit.']},
+{n:'The interpretability toolkit',h:40,d:'Learn the few methods that most of the field uses.',
+ l:[g('i-ioi','Interpretability in the Wild','arXiv · paper',AX+'2211.00593','Researchers find the parts of GPT-2 that decide who "gave a drink to" whom. A model example of careful work.'),
+  g('i-toy','Toy Models of Superposition','Anthropic · paper','https://transformer-circuits.pub/2022/toy_model/index.html','Why one neuron often means many things at once.'),
+  g('i-mono','Scaling Monosemanticity','Anthropic · paper','https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html','Finding millions of readable features in a large model.',O),
+  g('i-trace','Circuit Tracing','Anthropic · paper','https://transformer-circuits.pub/2025/attribution-graphs/methods.html','How to draw the steps behind one answer. Read the overview first.',O)],
+ r:[g('i-a141','Activation patching','ARENA 1.4.1',AR+'21_ioi/','Copy an activation from one run into another and see what changes. This is the core tool, so take your time.'),
+  g('i-a131','Linear probes','ARENA 1.3.1',AR+'11_probing/','Train a tiny classifier on activations. It is cheap, and it can help to detect lies.'),
+  g('i-a133','Sparse autoencoders','ARENA 1.3.3',AR+'13_saes/','They split activations into readable features. Learn to use one. You don\'t need to train one.'),
+  g('i-a132','Steering a model','ARENA 1.3.2',AR+'12_function_vectors/','Add a direction to the activations and change how the model behaves.'),
+  g('i-a134','Activation oracles','ARENA 1.3.4',AR+'14_activation_oracles/','A newer method: a model that answers questions about activations.',O)],
+ g:['Teach the tools to a friend','Explain patching, probes, sparse autoencoders and steering in plain words. You pass if you can also say how each one can fool you.']},
+{n:'Do your own research',h:48,d:'Small projects first, then one that you share. This is where you become a researcher.',
+ l:[g('i-prag','A Pragmatic Vision for Interpretability','DeepMind team · post','https://www.alignmentforum.org/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability','What a leading team thinks is worth doing, and what let them down.'),
+  g('i-open','Open Problems in Mechanistic Interpretability','arXiv · survey',AX+'2501.16496','A long list of unsolved questions. Skim it for one that you like.'),
+  g('i-proc','How I think about my research process','Neel Nanda · post','https://www.alignmentforum.org/posts/hjMy4ZxS5ogA9cTYK/how-i-think-about-my-research-process-explore-understand','Explore, understand, then explain. Read it before your first project.')],
+ r:[g('i-p1','Mini project: check a circuit map','1 to 5 days','https://www.neuronpedia.org/','Make a circuit graph for one prompt. Guess how the model gets its answer, then change the prompt to test your guess.'),
+  g('i-p2','Mini project: find the secret word','1 to 5 days',AX+'2505.14352','This paper trains models that hide a word. Try each of your tools and see which one finds it.'),
+  g('i-p3','Mini project: what does quantization change?','1 to 5 days','','Train a probe on a normal model and test it on the 4-bit version. Does it still work? This one uses both your inference and your interpretability skills.'),
+  g('i-big','One full project','2-week sprint','','Continue the mini project that surprised you most. Stop after two weeks if it goes nowhere. That is normal.'),
+  g('i-write','Write it up and share it','Public post and code','','Say what you found, what you tried, and what could be wrong. Honest limits make people trust your work.'),
+  g('i-apply','Talk to people in the field','MATS and others','https://www.matsprogram.org/apply','Send your write-up to one researcher who has time to reply. Then look at the training programs.')],
+ g:['Try to break your own result','List three boring reasons your result could be wrong, and test each one. You pass if it survives, and someone else can run your code.']}
 ];
-S.forEach((s,i)=>{s.gate={id:'gate-'+(i+1),t:s.g[0],src:'Exit test · stage '+(i+1),w:s.g[1]+' '+s.g[2],url:''};s.all=[...s.l,...s.r,s.gate]});
-S[0].r[2].src='TrenTorch workbook';
-const by={};S.forEach((s,i)=>s.all.forEach(x=>{by[x.id]=x;x.stage=i}));
+const by={};
+S.forEach((z,i)=>{z.gate=g('step-'+(i+1),z.g[0],'Ready to move on?','',z.g[1]);z.all=[...z.l,...z.r,z.gate];z.all.forEach(x=>{by[x.id]=x;x.stage=i})});
+
 // ---------- saved state ----------
 const LS='gpu-roadmap-v1';
-let st={},hpw=8,core=false,open=null,task=null;
-try{const o=JSON.parse(localStorage.getItem(LS)||'{}');st=o.st||{};hpw=o.hpw||8;core=!!o.coreOnly}catch(e){}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify({st,hpw,coreOnly:core}))}catch(e){}};
+let st={},hpw=8,view='road',open=0,task=null,pickS=null;
+try{const o=JSON.parse(localStorage.getItem(LS)||'{}');st=o.st||{};hpw=o.hpw||8;view=['road','board','guide'].includes(o.view)?o.view:'road'}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify({st,hpw,view}))}catch(e){}};
 const s=id=>st[id]?.s||'';
-const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 
-// ---------- draw once ----------
-const src=x=>x.src.replace('Programming Massively Parallel Processors','The big GPU book').replace(' chapter ·',' ·')+(x.o?' · optional':'');
-const row=x=>`<div class="task${x.o?' opt':''}${x.id.startsWith('gate')?' test':''}" data-id="${x.id}"><div class="row"><button class="tick" aria-label="Done: ${esc(x.t)}"><b>✓</b></button><button class="name" aria-expanded="false">${esc(x.t)}<small>${x.id.startsWith('gate')?'Ready to move on? Try this':src(x)}</small></button></div></div>`;
-const C=['#ffd447','#ff9d92','#8fd0ff','#b9a5ff'];
-$('road').innerHTML=S.map((z,i)=>`<section class="stage" id="stage-${i+1}" style="--c:${C[i%4]}"><h2><button class="top" aria-expanded="false" aria-controls="b${i}"><i class="ring"><b>${i+1}</b></i><span>${z.n}<small></small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button></h2><div class="in2" id="b${i}" hidden><p>${z.d}</p><h3>Read</h3>${z.l.map(row).join('')}<h3>Build</h3>${z.r.map(row).join('')}${row(z.gate)}</div></section>`).join('');
-const el={};document.querySelectorAll('[data-id]').forEach(e=>el[e.dataset.id]=e);
+// ---------- pieces ----------
+const label=x=>x.src+(x.o?' · optional':'');
+const more=x=>`<div class="more"><p>${esc(x.w)}</p><div class="acts">${x.url?`<a class="btn main" href="${x.url}" target="_blank" rel="noopener">Open</a>`:''}${view==='road'?`<button class="btn" data-set="doing" data-k="d" aria-pressed="${s(x.id)==='doing'}">Working on it</button>`:''}<button class="btn" data-set="skip" data-k="s" aria-pressed="${s(x.id)==='skip'}">Skip</button></div><textarea aria-label="Your notes" placeholder="Your notes">${esc(st[x.id]?.n||'')}</textarea></div>`;
+const row=x=>`<div class="task ${s(x.id)}${x.id.startsWith('step')?' test':''}" data-id="${x.id}"><div class="row"><button class="tick" data-k="t" aria-label="Done: ${esc(x.t)}" aria-pressed="${s(x.id)==='done'}"><i>✓</i></button><button class="name" data-k="n" aria-expanded="${task===x.id}">${esc(x.t)}<small>${label(x)}</small></button></div>${task===x.id?more(x):''}</div>`;
+const MOVE={'':[['doing','Start']],doing:[['','Back'],['done','Done']],done:[['doing','Not done yet']]};
+const kcard=x=>`<div class="task" draggable="true" data-id="${x.id}"><button class="name" data-k="n" aria-expanded="${task===x.id}">${esc(x.t)}<small>${pickS==='all'?'Stage '+(x.stage+1)+' · ':''}${label(x)}</small></button><div class="move">${MOVE[s(x.id)].map(([v,t],i)=>`<button class="btn" data-set="${v}" data-k="m${i}">${t}</button>`).join('')}</div>${task===x.id?more(x):''}</div>`;
 
-// ---------- the road and the chip ----------
-const P=S.map((_,i)=>[22+i*39.5,i%2?112:88]);
-const way=n=>P.slice(0,n+1).map(([x,y],i)=>{if(!i)return`M${x} ${y}`;const[a,b]=P[i-1],m=(a+x)/2;return`C${m} ${b} ${m} ${y} ${x} ${y}`}).join('');
-function trail(at,full){
-  const [x,y]=P[at];
-  $('trail').innerHTML=`<g fill="none" stroke-linecap="round"><path d="${way(8)}" stroke="var(--road)" stroke-width="15"/><path d="${way(8)}" stroke="#fff" stroke-width="2" stroke-dasharray="5 8" opacity=".7"/>${at?`<path d="${way(at)}" stroke="#ff6b5e" stroke-width="15"/>`:''}</g>
-  ${P.map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="12.5" fill="${full[i]?'#5fdcc6':i===at?'#ff6b5e':'#fff'}" stroke="var(--road)" stroke-width="3"/><text x="${a}" y="${b+4.3}">${full[i]?'✓':i+1}</text>`).join('')}
-  <g transform="translate(${x-20} ${y-62})"><g id="bot"><path d="M12 38v7M28 38v7M1 15h-5M1 26h-5M39 15h5M39 26h5" stroke="var(--road)" stroke-width="4" stroke-linecap="round"/><rect width="40" height="40" rx="11" fill="#ff6b5e"/><path d="M0 28v1a11 11 0 0 0 11 11h18a11 11 0 0 0 11-11v-1q-20 8-40 0z" fill="#e24d43"/><rect x="5" y="6" width="30" height="22" rx="8" fill="#fff"/><circle cx="14" cy="15" r="3" fill="#2a1f4a"/><circle cx="26" cy="15" r="3" fill="#2a1f4a"/><path d="M15 21q5 4.500 10 0" fill="none" stroke="#2a1f4a" stroke-width="2.4" stroke-linecap="round"/></g></g>`;
-}
-
-// ---------- refresh ----------
 let nextId=null;
 function paint(){
-  let left=0,done=0,total=0,doing=null;nextId=null;const full=[];
+  // keep focus across the redraw
+  const a=document.activeElement,fk=a?.dataset?.k&&[a.closest('[data-id]')?.dataset.id,a.dataset.k];
+  let left=0,done=0,total=0,doing=null;nextId=null;const info=[];
   S.forEach((z,i)=>{
     const need=z.all.filter(x=>!x.o&&s(x.id)!=='skip'),d=need.filter(x=>s(x.id)==='done').length;
-    z.all.forEach(x=>{const v=s(x.id),e=el[x.id];for(const c of['done','doing','skip'])e.classList.toggle(c,v===c);
-      e.querySelector('.tick').setAttribute('aria-pressed',v==='done');
-      if(!doing&&v==='doing')doing=x.id;if(!nextId&&!x.o&&!v)nextId=x.id});
-    done+=d;total+=need.length;left+=need.length?z.h*(1-d/need.length):0;full[i]=d===need.length;
-    const sec=$('stage-'+(i+1));sec.style.setProperty('--p',need.length?d/need.length*100+'%':'100%');
-    sec.querySelector('.top small').textContent=full[i]?'All done, nice work':d?`${d} of ${need.length} done · about ${z.h} hours`:`${need.length} tasks · about ${z.h} hours`;
+    z.all.forEach(x=>{if(!doing&&s(x.id)==='doing')doing=x.id;if(!nextId&&!x.o&&!s(x.id))nextId=x.id});
+    done+=d;total+=need.length;left+=need.length?z.h*(1-d/need.length):0;info[i]=[d,need.length];
   });
   if(doing)nextId=doing;
-  trail(nextId?by[nextId].stage:8,full);
-  $('next').innerHTML=nextId?`<small>${doing?'Pick up where you stopped':done?'Next up':'Start here'}</small>${esc(by[nextId].t)}`:'<small>You reached the end</small>Every task is done. Go and show someone.';
-  $('next').disabled=!nextId;
+  const at=nextId?by[nextId].stage:6;
+  if(pickS===null)pickS=at;
+  $('next').innerHTML=nextId?`<div><small>${doing?'Pick up where you stopped':done?'Next up':'Start here'} · stage ${at+1}</small><b>${esc(by[nextId].t)}</b></div><button class="btn" id="go">${doing?'Continue':'Show me'} →</button>`:'<div><small>You reached the end</small><b>Every task is done. Go and show someone.</b></div>';
+  if(nextId)$('go').onclick=()=>{view='road';open=at;task=nextId;save();paint();document.querySelector(`[data-id="${nextId}"]`).scrollIntoView({block:'center'})};
+  $('strip').innerHTML=S.map((z,i)=>`<button data-s="${i}"${i===at?' class="now"':''}><span class="tile">${px(ART[i])}<em>${info[i][0]===info[i][1]?'Done':i===at?'Now':info[i][0]?info[i][0]+' of '+info[i][1]:i+1}</em></span>${z.n}</button>`).join('');
   const w=Math.ceil(left/hpw),t=new Date();t.setDate(t.getDate()+Math.ceil(left/hpw*7));
-  $('sum').textContent=`${done} of ${total} tasks done.`+(nextId?` At this pace you finish in about ${w} ${w===1?'week':'weeks'}, around ${t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`:'');
+  $('sum').textContent=`${done} of ${total} tasks done.`+(nextId?` At this pace, about ${w} ${w===1?'week':'weeks'} to go, around ${t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`:'');
   $('hpw').textContent=hpw+(hpw===1?' hour':' hours')+' a week';
-  $('core').checked=core;$('main').classList.toggle('hide',core);
+  for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.v===view);
+  $('guide').hidden=view!=='guide';
+  const sc=document.querySelector('.board')?.scrollLeft||0;
+  $('view').innerHTML=view==='road'?S.map((z,i)=>`<section class="stage card" id="stage-${i+1}"><h2><button class="top" data-top="${i}" aria-expanded="${open===i}">${px(ART[i])}<span><small>Stage ${i+1} · about ${z.h} hours · ${info[i][0]} of ${info[i][1]} done${z.side?' · <b class="side">side road</b>':''}</small>${z.n}</span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button></h2>${open===i?`<div class="body"><p>${z.d}${z.side?' In a hurry? You can come back to this stage after stage 7.':''}</p><div class="cols"><div><h3>Read</h3>${z.l.map(row).join('')}</div><div><h3>Build</h3>${z.r.map(row).join('')}</div></div>${row(z.gate)}</div>`:''}</section>`).join('')
+  :view==='board'?(()=>{
+    const pool=pickS==='all'?Object.values(by):S[pickS].all,sk=pool.filter(x=>s(x.id)==='skip');
+    return `<div class="pick"><label for="ps">Show</label><select id="ps">${S.map((z,i)=>`<option value="${i}"${pickS===i?' selected':''}>${i+1}. ${z.n}</option>`).join('')}<option value="all"${pickS==='all'?' selected':''}>All stages</option></select>${sk.length?`<p>${sk.length} skipped <button data-unskip style="text-decoration:underline;min-height:44px">Bring back</button></p>`:''}</div><div class="board">${[['','To do','Nothing left here.'],['doing','Doing','Start one task. One at a time is plenty.'],['done','Done','Finished tasks land here.']].map(([v,t,e])=>{const c=pool.filter(x=>s(x.id)===v);return`<section class="col card" data-col="${v}"><h2>${t}<span>${c.length}</span></h2>${c.map(kcard).join('')||`<p class="empty">${e}</p>`}</section>`}).join('')}</div>`})():'';
+  const bd=document.querySelector('.board');if(bd)bd.scrollLeft=sc;
+  if(fk)document.querySelector(`[data-id="${fk[0]}"] [data-k="${fk[1]}"]`)?.focus({preventScroll:true});
 }
 let tt,undo;
 function mark(id,v,quiet){
   const old=s(id);if(old===v)return;
   st[id]={s:v,n:st[id]?.n||''};save();paint();
-  if(!quiet&&v==='done'){$('toast').firstChild.textContent='Nice, one more done';undo=()=>mark(id,old,1);$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4000)}
+  if(!quiet&&(v==='done'||v==='skip')){$('toast').firstChild.textContent=v==='done'?'Nice, one more done':'Skipped';undo=()=>mark(id,old,1);$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4000)}
 }
-function stage(i){
-  open=open===i?null:i;
-  S.forEach((_,k)=>{$('b'+k).hidden=k!==open;$('stage-'+(k+1)).querySelector('.top').setAttribute('aria-expanded',k===open)});
-}
-function show(id){
-  if(task){const e=el[task];e.querySelector('.more')?.remove();e.querySelector('.name').setAttribute('aria-expanded',false)}
-  if(task===id){task=null;return}
-  task=id;const x=by[id],e=el[id],m=document.createElement('div');m.className='more';
-  m.innerHTML=`<p>${esc(x.w)}</p><div class="acts">${x.url?`<a href="${x.url}" target="_blank" rel="noopener">${id.startsWith('b-')?'See the book':x.src.includes('kernel')||x.src.includes('problem')?'Start coding':'Open it'}</a>`:''}<button data-v="doing">Working on it</button><button data-v="skip">Skip</button></div><textarea id="note" aria-label="Your notes" placeholder="Your notes"></textarea>`;
-  const bs=[...m.querySelectorAll('button')],sync=()=>bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===s(id)));
-  bs.forEach(b=>b.onclick=()=>{mark(id,s(id)===b.dataset.v?'':b.dataset.v,1);sync()});sync();
-  const n=m.querySelector('textarea');n.value=st[id]?.n||'';n.oninput=()=>{st[id]={s:s(id),n:n.value};save()};
-  e.append(m);e.querySelector('.name').setAttribute('aria-expanded',true);
-}
-$('road').onclick=e=>{
-  const h=e.target.closest('.top');
-  if(h){const i=S.findIndex((_,k)=>h===$('stage-'+(k+1)).querySelector('.top'));stage(i);if(open===i)$('stage-'+(i+1)).scrollIntoView({block:'nearest'});return}
-  const t=e.target.closest('[data-id]');if(!t)return;const id=t.dataset.id;
-  if(e.target.closest('.tick')){mark(id,s(id)==='done'?'':'done');if(task===id){show(id);show(id)}}
-  else if(e.target.closest('.name'))show(id);
+// ---------- events ----------
+$('view').onclick=e=>{
+  const q=x=>e.target.closest(x);
+  if(q('[data-top]')){const i=+q('[data-top]').dataset.top;open=open===i?null:i;task=null;paint();const b=document.querySelector(`[data-top="${i}"]`);b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});return}
+  if(q('[data-unskip]')){Object.values(by).forEach(x=>{if((pickS==='all'||x.stage===pickS)&&s(x.id)==='skip')st[x.id].s=''});save();paint();return}
+  const id=q('[data-id]')?.dataset.id;if(!id)return;
+  if(q('[data-set]')){const v=q('[data-set]').dataset.set;mark(id,s(id)===v?'':v)}
+  else if(q('.tick'))mark(id,s(id)==='done'?'':'done');
+  else if(q('.name')){task=task===id?null:id;paint()}
 };
-$('next').onclick=()=>{const id=nextId,i=by[id].stage;if(open!==i)stage(i);if(task!==id)show(id);el[id].scrollIntoView({block:'center'})};
-$('toast').lastChild.onclick=()=>{undo?.();$('toast').hidden=true};
+$('view').oninput=e=>{if(e.target.matches('textarea')){const id=e.target.closest('[data-id]').dataset.id;st[id]={s:s(id),n:e.target.value};save()}};
+$('view').onchange=e=>{if(e.target.id==='ps'){pickS=e.target.value==='all'?'all':+e.target.value;task=null;paint();$('ps').focus()}};
+let drag=null;
+$('view').ondragstart=e=>{const c=e.target.closest?.('.col [data-id]');if(c){drag=c.dataset.id;e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move'}};
+$('view').ondragover=e=>{const c=e.target.closest('.col');document.querySelectorAll('.over').forEach(x=>x!==c&&x.classList.remove('over'));if(c&&drag){e.preventDefault();c.classList.add('over')}};
+$('view').ondrop=e=>{const c=e.target.closest('.col');if(c&&drag){e.preventDefault();c.classList.remove('over');mark(drag,c.dataset.col)}drag=null};
+$('view').ondragend=()=>{drag=null;document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))};
+$('strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;pickS=i;open=i;task=null;if(view==='guide')view='road';save();paint();(view==='road'?$('stage-'+(i+1)):$('view')).scrollIntoView({block:'start'})};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;task=null;save();paint()}};
 const hrs=d=>{hpw=Math.min(40,Math.max(1,hpw+d));save();paint()};
 $('less').onclick=()=>hrs(-1);$('plus').onclick=()=>hrs(1);
-$('core').onchange=e=>{core=e.target.checked;save();paint()};
-paint();stage(nextId?by[nextId].stage:0);
+$('toast').lastChild.onclick=()=>{undo?.();$('toast').hidden=true};
+paint();if(nextId&&open!==by[nextId].stage){open=by[nextId].stage;paint()}
 }
 </script>
 </body>
