@@ -1,6 +1,6 @@
-# Build and serve LLMs
+# Build, serve and understand LLMs
 
-A roadmap in seven stages: build a transformer, train an LLM, learn how GPUs work, write fast kernels, and serve your own model. There is code to write in every stage, and one optional stage about looking inside the model.
+A roadmap in ten stages: build a transformer, train an LLM, learn how GPUs work, write fast kernels, and serve your own model. The last three stages are about looking inside the model. There is code to write in every stage.
 
 Live page: https://roshan-shaik-ml.github.io/
 
