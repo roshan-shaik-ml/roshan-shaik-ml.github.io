@@ -172,10 +172,12 @@ const g=(id,t,src,url,w,o)=>({id,t,src,url,w,o});
 const r=(s,t,m,w,o)=>g('t-'+s,t,'TrenTorch · '+m+' min',TT+s,w,o),tt=(s,t,w,o)=>g('tt-'+s,t,s.startsWith('projects')?'TensorTonic · guided project':'TensorTonic · coding problem','https://www.tensortonic.com/'+s,w,o),tc=(s,t,w,o)=>g('tc-'+s,t,'TrenTorch · coding problem','https://trentorch.com/ide/'+s,w,o),k=(s,t,w,o)=>g('k-'+s,t,'TrenTorch kernel',CU+s,w,o),f=(s,t,w,o)=>g('f-'+s,t,'Fanout lesson',FO+s,w,o);
 const ri=(s,t,w,o)=>g('ri-'+s,t,'TrenTorch · chapter','https://trentorch.com/modules/inference/theory/'+s,w,o),O=1;
 const S=[
-{n:'Build a transformer',h:28,d:'Every LLM is a transformer. Build a small one yourself, so nothing later feels like magic.',
- l:[g('i-intuit','Core AI Intuitions','Fanout · 4 lessons','https://fanout.sh/course/ai','Module 2 of the AI research course. A light start before the maths.'),
-  g('i-grad','Finish the gradients lessons','Fanout · AI research, module 1','https://fanout.sh/course/ai','Finish the gradient lessons, then move on. You don\'t need all 17 lessons of the module today.'),
-  g('i-tf','Transformers','Fanout · 5 lessons','https://fanout.sh/course/ai','Module 6: tokens, attention, positions, and a small GPT from scratch.'),
+{n:'Build a transformer',h:34,d:'Every LLM is a transformer. Build a small one yourself, so nothing later feels like magic.',
+ l:[g('i-grad','Finish the gradients lessons','Fanout · AI research, module 1','https://fanout.sh/course/ai','Gradients tell a model how to change when it learns. Finish only these lessons now. Come back for the rest of the maths when you need it.'),
+  g('i-intuit','Core AI Intuitions','Fanout · module 2, 4 lessons','https://fanout.sh/course/ai','A short, light module. It shows the main ideas before you write code.'),
+  g('i-torch','PyTorch Fundamentals','Fanout · module 3, 9 lessons','https://fanout.sh/course/ai','Most of the code in this roadmap uses PyTorch. Press Skip if you already use it well.'),
+  g('i-nn','Neural Network from Scratch','Fanout · module 5, 7 lessons','https://fanout.sh/course/ai','Build a small network by hand before you build a transformer. Module 4 is TensorFlow, and this path does not use it.'),
+  g('i-tf','Transformers','Fanout · module 6, 5 lessons','https://fanout.sh/course/ai','Tokens, attention, positions, and a small GPT from scratch.'),
   g('i-lin','Linear algebra for models','Fanout · 11 lessons','https://fanout.sh/course/ml-math','Modules 4 to 7. Come back to these when a matrix step confuses you.',O),
   g('i-avbgpt','Code a small GPT, line by line','Neural AVB · video, 47 min','https://www.youtube.com/watch?v=s3OUzmUDdg8','He writes attention and a small decoder in PyTorch while he explains each step. Good if you learn better from video.',O)],
  c:[tt('problems/calculus-backprop-graph','Backpropagation through a graph','Run a small graph forward, then backward. This is what PyTorch does for you.'),
